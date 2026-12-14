@@ -9,9 +9,33 @@
     <meta name="apple-mobile-web-app-title" content="Bé Bánh Mỳ">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="theme-color" content="#fbe8ed">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%23fbe8ed'/%3E%3Ccircle cx='60' cy='60' r='44' fill='%23dcf5e9'/%3E%3Ctext x='60' y='78' font-size='56' text-anchor='middle'%3E%F0%9F%A5%96%3C/text%3E%3C/svg%3E">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%23fbe8ed'/%3E%3Ccircle cx='60' cy='60' r='44' fill='%23dcf5e9'/%3E%3Ctext x='60' y='78' font-size='56' text-anchor='middle'%3E%F0%9F%A5%96%3C/text%3E%3C/svg%3E">
+    <!-- Logo bánh mỳ: PNG THẬT, không dùng SVG/emoji.
+         iOS KHÔNG nhận apple-touch-icon dạng SVG — để SVG thì iPhone tự chụp màn hình trang
+         làm icon. Emoji 🥖 thì mỗi máy vẽ một kiểu. Dùng PNG nên iPhone, Samsung, và ảnh
+         xem trước khi gửi link đều hiện đúng một logo. -->
+    <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+    <link rel="manifest" href="manifest.webmanifest">
     <title>Bé Bánh Mỳ</title>
+
+    <!-- Ảnh xem trước khi gửi link qua Zalo / Messenger / iMessage / Facebook -->
+    <meta name="description" content="Ghi cữ hút sữa, cữ ti, chiều cao cân nặng và nhật ký của bé.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Bé Bánh Mỳ">
+    <meta property="og:locale" content="vi_VN">
+    <meta property="og:title" content="Bé Bánh Mỳ - Nhật ký sữa &amp; ti của bé">
+    <meta property="og:description" content="Ghi cữ hút sữa, cữ ti, chiều cao cân nặng và nhật ký của bé.">
+    <!-- ⚠️ ANH SỬA 2 DÒNG DƯỚI: thay bằng địa chỉ Netlify thật, ví dụ https://be-banh-my.netlify.app
+         Zalo và Facebook đòi ĐƯỜNG DẪN ĐẦY ĐỦ (có https://), để đường dẫn rút gọn là mất ảnh. -->
+    <meta property="og:url" content="/">
+    <meta property="og:image" content="/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Logo bánh mỳ của app Bé Bánh Mỳ">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bé Bánh Mỳ - Nhật ký sữa &amp; ti của bé">
+    <meta name="twitter:description" content="Ghi cữ hút sữa, cữ ti, chiều cao cân nặng và nhật ký của bé.">
+    <meta name="twitter:image" content="/og-image.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
@@ -103,7 +127,7 @@
                         ⚙️
                         <span id="syncDot" class="hidden absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-white"></span>
                     </button>
-                    <button onclick="openModal('addManualModal')" class="bg-white/90 hover:bg-white text-slate-700 px-3 py-2 rounded-2xl text-xs font-bold shadow-sm border border-slate-100 flex items-center gap-1 transition active:scale-95">
+                    <button onclick="openManualModal()" class="bg-white/90 hover:bg-white text-slate-700 px-3 py-2 rounded-2xl text-xs font-bold shadow-sm border border-slate-100 flex items-center gap-1 transition active:scale-95">
                         <span>➕ Ghi bù</span>
                     </button>
                 </div>
@@ -130,8 +154,8 @@
                     </div>
                     <span class="text-lg leading-tight font-bold text-pastelGreen-600 tracking-wide">HÚT SỮA</span>
                     <span class="text-[11px] font-semibold text-pastelGreen-600/80">Bấm để ghi giờ ngay</span>
-                    <div id="lastPumpBadge" class="mt-1.5 bg-white/80 px-2 py-0.5 whitespace-nowrap rounded-full text-[11px] font-bold text-pastelGreen-600">
-                        Chưa có hôm nay
+                    <div id="lastPumpBadge" class="mt-1.5 bg-white/80 px-2.5 py-0.5 rounded-full text-[11px] font-bold text-pastelGreen-600">
+                        Chưa có cữ nào
                     </div>
                 </button>
 
@@ -149,8 +173,8 @@
                     </div>
                     <span class="text-lg leading-tight font-bold text-pastelPink-600 tracking-wide">CHO BÉ TI</span>
                     <span class="text-[11px] font-semibold text-pastelPink-600/80">Bấm để ghi giờ ngay</span>
-                    <div id="lastFeedBadge" class="mt-1.5 bg-white/80 px-2 py-0.5 whitespace-nowrap rounded-full text-[11px] font-bold text-pastelPink-600">
-                        Chưa có hôm nay
+                    <div id="lastFeedBadge" class="mt-1.5 bg-white/80 px-2.5 py-0.5 rounded-full text-[11px] font-bold text-pastelPink-600">
+                        Chưa có cữ nào
                     </div>
                 </button>
             </div>
@@ -208,13 +232,12 @@
             <button onclick="openGrowthView()" class="bg-white text-slate-700 px-1 py-2 rounded-xl text-[11px] font-bold shadow-sm border border-pastelGreen-200 active:scale-95 transition whitespace-nowrap">📏 Cao & nặng</button>
             <button onclick="openWonderWeeks()" class="bg-white text-slate-700 px-1 py-2 rounded-xl text-[11px] font-bold shadow-sm border border-amber-200 active:scale-95 transition whitespace-nowrap">🌟 Wonder Weeks</button>
             <button onclick="openDiary()" class="bg-white text-slate-700 px-1 py-2 rounded-xl text-[11px] font-bold shadow-sm border border-pastelPink-200 active:scale-95 transition whitespace-nowrap">📔 Nhật ký bé</button>
-            <p class="col-span-3 text-center text-[10px] text-slate-400 font-medium -mt-0.5">© 2026 BBBBM</p>
         </footer>
 
         <!-- Toast Thông Báo Nhẹ Nhàng -->
-        <div id="toastBox" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-800/95 text-white px-4 py-2.5 rounded-2xl shadow-lg text-xs font-bold flex items-center gap-2 transition-all">
-            <span id="toastIcon">✅</span>
+        <div id="toastBox" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-800/95 text-white px-4 py-2.5 rounded-2xl shadow-lg text-xs font-bold flex items-center gap-2 transition-all max-w-[92vw]">
             <span id="toastMessage">Đã lưu thành công!</span>
+            <span id="toastActions" class="hidden items-center gap-1.5"></span>
         </div>
 
         <!-- Modal Chỉnh Sửa / Ghi Chú Thêm (ml, ghi chú) -->
@@ -248,8 +271,11 @@
                     </div>
                 </div>
                 <div class="flex gap-2 mt-5">
-                    <button onclick="deleteCurrentEvent()" class="px-4 py-2.5 rounded-xl bg-rose-50 text-rose-600 font-bold text-xs hover:bg-rose-100">
-                        Xoá cữ này
+                    <button id="editDeleteBtn" onclick="deleteCurrentEvent()" class="px-3 py-2.5 rounded-xl bg-rose-50 text-rose-600 font-bold text-xs hover:bg-rose-100 whitespace-nowrap">
+                        Xoá cữ
+                    </button>
+                    <button id="editCancelBtn" onclick="cancelEventEdits()" class="px-3 py-2.5 rounded-xl bg-slate-100 text-slate-600 font-bold text-xs hover:bg-slate-200 whitespace-nowrap">
+                        Huỷ sửa
                     </button>
                     <button onclick="saveEventEdits()" class="flex-1 py-2.5 rounded-xl bg-pastelGreen-500 text-white font-bold text-xs hover:bg-pastelGreen-600 shadow-sm">
                         Lưu thay đổi
@@ -460,7 +486,12 @@
         const STORAGE_KEY = 'be_banh_my_logs_v1';
         const SHEET_URL_KEY = 'be_banh_my_sheet_url_v1';
         const OUTBOX_KEY = 'be_banh_my_outbox_v1';
-        const MIGRATED_KEY = 'be_banh_my_sheet_migrated_v1';
+        // Cờ migrate RIÊNG cho từng loại dữ liệu. Phải đặt tên mới (_v2) vì máy nào từng chạy
+        // bản cũ đã mang sẵn 'be_banh_my_sheet_migrated_v1' = 1, dùng lại tên cũ thì cao/nặng
+        // và nhật ký bé sẽ không bao giờ được đẩy lên bảng.
+        const MIGRATED_LOGS_KEY = 'be_banh_my_migrated_logs_v2';
+        const MIGRATED_GROWTH_KEY = 'be_banh_my_migrated_growth_v2';
+        const MIGRATED_DIARY_KEY = 'be_banh_my_migrated_diary_v2';
         const SHEET_LINK_KEY = 'be_banh_my_sheet_link_v1';
         // Link Web App Apps Script của gia đình (gắn sẵn để mở app là đồng bộ ngay)
         const DEFAULT_SHEET_URL = 'https://script.google.com/macros/s/AKfycbxY8PlHNmbD7FTL51vhmyAYdk-lnoFUNf9w5zoo2ruulcUJySwNsH7B3FmBbb1Rwks0/exec';
@@ -468,6 +499,7 @@
         let dayListType = null; // 'hut' | 'ti' | null: mục đang mở trong Tổng kết trong ngày
         let selectedManualType = 'hut';
         let editDirty = false;
+        let editSnapshot = null;   // bản gốc của cữ đang sửa, dùng cho "Huỷ sửa"
 
         // Hàm lấy chuỗi ngày YYYY-MM-DD theo giờ địa phương
         function getLocalDateString(dateObj = new Date()) {
@@ -555,6 +587,8 @@
         let lastSyncError = '';
         let pendingPull = false;
         let syncTimer = null;
+        let serverLostLogs = false;   // Sheet không trả danh sách cữ (hoặc trả rỗng khi máy đang có dữ liệu)
+        let relogPushed = false;      // đã đẩy lại dữ liệu máy lên bảng rỗng 1 lần, không đẩy lặp
 
         function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
         function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -617,37 +651,83 @@
                 if (!data || !data.ok) throw new Error((data && data.error) || 'Google Sheet không phản hồi đúng');
 
                 // Bỏ những thay đổi đã gửi thành công khỏi hàng chờ.
-                // Apps Script bản cũ chưa biết chiều cao/cân nặng: giữ các lần đo lại, chờ cập nhật mã.
+                // Apps Script bản cũ chưa biết một số loại dữ liệu: giữ lại ops của loại đó, chờ cập nhật mã.
+                const serverHasLogs = Array.isArray(data.logs);
                 const serverHasGrowth = Array.isArray(data.growth);
                 const serverHasDiary = Array.isArray(data.diary) && data.settings && typeof data.settings === 'object';
-                const keepForOldServer = o => (!serverHasGrowth && (o.op === 'gupsert' || o.op === 'gdelete'))
+                const keepForOldServer = o => (!serverHasLogs && (o.op === 'upsert' || o.op === 'delete'))
+                    || (!serverHasGrowth && (o.op === 'gupsert' || o.op === 'gdelete'))
                     || (!serverHasDiary && (o.op === 'dupsert' || o.op === 'ddelete' || o.op === 'setting'));
                 outbox = outbox.filter(o => !sent.includes(o) || keepForOldServer(o));
                 saveOutbox();
                 growthServerOutdated = !serverHasGrowth || !serverHasDiary;
-                if (serverHasDiary) { applyServerSettings(data.settings); if (!isDiaryEditing()) applyServerDiary(data.diary); }
-                if (serverHasGrowth && !isGrowthEditing()) applyServerGrowth(data.growth);
+                const serverLogs = serverHasLogs ? data.logs : [];
 
-                // Lần đầu kết nối: đẩy dữ liệu cũ đang có trên máy lên bảng
-                const serverLogs = Array.isArray(data.logs) ? data.logs : [];
-                if (!lsGet(MIGRATED_KEY)) {
-                    const serverIds = new Set(serverLogs.map(l => String(l.id)));
-                    const extra = logs.filter(l => !serverIds.has(String(l.id)) && !outbox.some(o => o.id === l.id));
-                    extra.forEach(l => queueUpsert(l, true));
-                    lsSet(MIGRATED_KEY, '1');
-                    if (extra.length) syncAgain = true;
+                // Lần đầu kết nối (hoặc đổi link): đẩy dữ liệu đang có trên máy lên bảng.
+                // PHẢI chạy TRƯỚC các applyServer* bên dưới — nếu không, bảng tính rỗng sẽ xoá sạch
+                // dữ liệu trên máy trước khi kịp đẩy lên.
+                // Mỗi loại có cờ RIÊNG: Apps Script bản cũ chỉ hiểu logs thì đánh dấu xong phần logs,
+                // không được chạy lại mãi (chạy lại sẽ làm sống lại những cữ máy khác đã xoá).
+                let pushed = false;
+                if (serverHasLogs && !lsGet(MIGRATED_LOGS_KEY)) {
+                    pushed = migrateLocalDataUp(serverLogs, null, null, null) || pushed;
+                    lsSet(MIGRATED_LOGS_KEY, '1');
+                }
+                if (serverHasGrowth && !lsGet(MIGRATED_GROWTH_KEY)) {
+                    pushed = migrateLocalDataUp(null, data.growth, null, null) || pushed;
+                    lsSet(MIGRATED_GROWTH_KEY, '1');
+                }
+                if (serverHasDiary && !lsGet(MIGRATED_DIARY_KEY)) {
+                    pushed = migrateLocalDataUp(null, null, data.diary, data.settings) || pushed;
+                    lsSet(MIGRATED_DIARY_KEY, '1');
+                }
+                if (pushed) syncAgain = true;
+
+                // Các hàm này gộp lại ops còn trong outbox, nên dữ liệu vừa migrate ở trên không bị mất.
+                // Bảng trả rỗng trong khi máy đang có dữ liệu thì KHÔNG ghi đè (giống phần cữ bên dưới).
+                if (serverHasDiary) {
+                    if (!(Object.keys(data.settings).length === 0 && Object.keys(settings).length > 0)) applyServerSettings(data.settings);
+                    if (!isDiaryEditing() && !(data.diary.length === 0 && diary.length > 0)) applyServerDiary(data.diary);
+                }
+                if (serverHasGrowth && !isGrowthEditing() && !(data.growth.length === 0 && growth.length > 0)) {
+                    applyServerGrowth(data.growth);
                 }
 
                 if (data.sheetUrl) { lsSet(SHEET_LINK_KEY, data.sheetUrl); showSheetLink(data.sheetUrl); }
                 lastSyncAt = Date.now();
                 lastSyncError = '';
 
-                if (isEditOpen()) {
-                    pendingPull = true;
+                // Chỉ coi Sheet là gốc khi Sheet THỰC SỰ trả về danh sách cữ.
+                if (!serverHasLogs) {
+                    serverLostLogs = true;
+                } else if (serverLogs.length === 0 && logs.length > 0) {
+                    // Bảng rỗng mà máy đang có dữ liệu: coi là bảng hỏng, KHÔNG ghi đè.
+                    // Đẩy dữ liệu máy lên lại ĐÚNG MỘT LẦN — đẩy lặp sẽ thành vòng lặp vô hạn
+                    // nếu bảng tính hỏng hẳn và lần nào cũng trả rỗng.
+                    serverLostLogs = true;
+                    if (!relogPushed) {
+                        relogPushed = true;
+                        migrateLocalDataUp([], null, null, null);   // không bật syncAgain: để nhịp 60 giây gửi
+                    }
                 } else {
-                    applyServerLogs(serverLogs);
+                    serverLostLogs = false;
+                    relogPushed = false;
+                    if (isEditOpen()) {
+                        pendingPull = true;
+                    } else {
+                        applyServerLogs(serverLogs);
+                    }
                 }
-                if (manual) setSheetStatus(`✅ Đã đồng bộ lúc ${getLocalTimeString(new Date())} · ${serverLogs.length} dòng trên bảng tính`, 'ok');
+
+                // Báo cảnh báo trước, báo thành công sau — không được nuốt mất cảnh báo
+                if (manual) {
+                    if (serverLostLogs || growthServerOutdated) {
+                        const [t, tone] = describeSyncState();
+                        setSheetStatus(t, tone);
+                    } else {
+                        setSheetStatus(`✅ Đã đồng bộ lúc ${getLocalTimeString(new Date())} · ${serverLogs.length} dòng trên bảng tính`, 'ok');
+                    }
+                }
             } catch (err) {
                 lastSyncError = (err && err.name === 'AbortError') ? 'Mạng chậm, chưa gửi được' : (navigator.onLine === false ? 'Đang mất mạng' : 'Chưa kết nối được Google Sheet');
                 if (manual) setSheetStatus(`⚠️ ${lastSyncError}. Kiểm tra lại link /exec và quyền truy cập "Bất kỳ ai".`, 'warn');
@@ -657,6 +737,50 @@
                 updateSyncDot();
                 if (syncAgain) { syncAgain = false; scheduleSync(200); }
             }
+        }
+
+        // Đẩy dữ liệu đang có trên máy mà bảng tính chưa có lên hàng chờ.
+        // Truyền null cho loại nào server chưa hiểu, để lần sau migrate tiếp.
+        // Trả về true nếu có đẩy được gì.
+        function migrateLocalDataUp(serverLogs, serverGrowth, serverDiary, serverSettings) {
+            let count = 0;
+            const inOutbox = id => outbox.some(o => o.id === id);
+            const missing = (list, server) => {
+                const ids = new Set((server || []).map(r => String(r.id)));
+                return list.filter(r => !ids.has(String(r.id)) && !inOutbox(r.id));
+            };
+
+            if (serverLogs) {
+                missing(logs, serverLogs).forEach(l => {
+                    outbox.push({ op: 'upsert', id: l.id, log: logPayload(l) });
+                    count++;
+                });
+            }
+            if (serverGrowth) {
+                missing(growth, serverGrowth).forEach(r => {
+                    outbox.push({ op: 'gupsert', id: r.id, rec: { id: r.id, dateStr: r.dateStr, height: r.height, weight: r.weight, note: r.note } });
+                    count++;
+                });
+            }
+            if (serverDiary) {
+                missing(diary, serverDiary).forEach(r => {
+                    outbox.push({ op: 'dupsert', id: r.id, rec: Object.assign({}, r) });
+                    count++;
+                });
+                // Ngày dự sinh: CHỈ đẩy key nào bảng chưa có. Đẩy hết sẽ đè mất
+                // ngày dự sinh mà máy kia vừa sửa.
+                const srv = serverSettings || {};
+                Object.keys(settings).forEach(k => {
+                    const id = 'setting:' + k;
+                    if (srv[k] === undefined && !inOutbox(id)) {
+                        outbox.push({ op: 'setting', id, key: k, value: settings[k] });
+                        count++;
+                    }
+                });
+            }
+
+            if (count) { saveOutbox(); updateSyncDot(); }
+            return count > 0;
         }
 
         // Dữ liệu trên Google Sheet là gốc; các thay đổi chưa gửi trên máy được giữ lại
@@ -704,8 +828,11 @@
         function describeSyncState() {
             if (!sheetUrl) return ['Chưa kết nối. Dữ liệu đang chỉ nằm trên máy này.', 'warn'];
             if (outbox.length && lastSyncError) return [`⚠️ ${lastSyncError}. Còn ${outbox.length} thay đổi chờ gửi, app sẽ tự gửi khi có mạng.`, 'warn'];
+            // Cảnh báo mất dữ liệu phải đứng TRƯỚC dòng "còn X thay đổi chờ gửi",
+            // không thì đúng lúc nguy hiểm nhất lại bị che mất.
+            if (serverLostLogs) return ['⚠️ Bảng tính không trả về danh sách cữ (hoặc đang rỗng). App ĐÃ GIỮ nguyên dữ liệu trên máy và đẩy lên lại, KHÔNG ghi đè. Kiểm tra lại Apps Script và bảng tính.', 'warn'];
+            if (growthServerOutdated) return ['⚠️ Apps Script đang là bản cũ: chiều cao/cân nặng, nhật ký bé, ngày dự sinh chưa lưu được lên Sheet. App giữ lại trên máy, chờ anh dán Code.gs mới và triển khai Phiên bản mới.', 'warn'];
             if (outbox.length) return [`Còn ${outbox.length} thay đổi đang chờ gửi...`, 'muted'];
-            if (growthServerOutdated) return ['⚠️ Apps Script đang là bản cũ: nhật ký cữ vẫn đồng bộ, nhưng chiều cao/cân nặng, nhật ký bé, ngày dự sinh chưa lưu lên Sheet. Dán Code.gs mới và triển khai Phiên bản mới.', 'warn'];
             if (lastSyncAt) return [`✅ Đã đồng bộ lúc ${getLocalTimeString(new Date(lastSyncAt))}`, 'ok'];
             return ['Đã có link, đang chờ đồng bộ lần đầu...', 'muted'];
         }
@@ -727,9 +854,14 @@
             if (raw !== sheetUrl) {
                 sheetUrl = raw;
                 lsSet(SHEET_URL_KEY, sheetUrl);
-                try { localStorage.removeItem(MIGRATED_KEY); localStorage.removeItem(SHEET_LINK_KEY); } catch (e) {}
+                // Bảng tính mới thì phải migrate lại từ đầu, và bỏ hết cảnh báo của bảng cũ
+                try {
+                    [MIGRATED_LOGS_KEY, MIGRATED_GROWTH_KEY, MIGRATED_DIARY_KEY, SHEET_LINK_KEY]
+                        .forEach(k => localStorage.removeItem(k));
+                } catch (e) {}
                 showSheetLink('');
                 lastSyncAt = 0; lastSyncError = '';
+                serverLostLogs = false; growthServerOutdated = false; relogPushed = false;
             }
             updateSyncDot();
             if (!sheetUrl) { setSheetStatus('Đã ngắt kết nối Google Sheet.', 'muted'); return; }
@@ -1262,8 +1394,65 @@
 
             renderAll();
 
-            const label = type === 'hut' ? '🍼 Đã ghi nhận cữ Hút Sữa' : '👶 Đã ghi nhận cữ Cho Bé Ti';
-            showToast(`${label} lúc ${newEntry.timeStr}`);
+            const label = type === 'hut' ? '🍼 Đã ghi cữ Hút sữa' : '👶 Đã ghi cữ Cho bé ti';
+            showToast(`${label} lúc ${newEntry.timeStr}`, [
+                { label: '+ Ghi ml', fn: () => openEditModal(newEntry.id) },
+                { label: 'Hoàn tác', fn: () => undoRecord(newEntry.id) }
+            ]);
+        }
+
+        // Bấm nhầm nút lớn: xoá luôn cữ vừa ghi
+        function undoRecord(id) {
+            logs = logs.filter(i => String(i.id) !== String(id));
+            queueDelete(String(id));
+            renderAll();
+            showToast('↩️ Đã bỏ cữ vừa ghi');
+        }
+
+        // --- Ngày hiện tại: phải cập nhật lại mỗi lần quay lại app, không chỉ lúc mở ---
+        const DAYS_VI = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+        let lastKnownDay = '';
+
+        function refreshDateContext() {
+            const now = new Date();
+            const todayStr = getLocalDateString(now);
+            document.getElementById('currentDateDisplay').textContent =
+                `${DAYS_VI[now.getDay()]}, ${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`;
+
+            // Sang ngày mới mà ô ngày đang kẹt ở ngày hôm qua thì kéo về hôm nay.
+            // Nếu anh đang chủ động xem một ngày khác thì để nguyên.
+            const sel = document.getElementById('selectedDateInput');
+            if (!sel.value) {
+                sel.value = todayStr;
+            } else if (lastKnownDay && lastKnownDay !== todayStr && sel.value === lastKnownDay) {
+                sel.value = todayStr;
+            }
+            const changed = lastKnownDay !== '' && lastKnownDay !== todayStr;
+            lastKnownDay = todayStr;
+            return changed;
+        }
+
+        // "Ghi bù" luôn mở với ngày/giờ của lúc bấm, không phải lúc mở app
+        function openManualModal() {
+            const now = new Date();
+            document.getElementById('manualDate').value = getLocalDateString(now);
+            document.getElementById('manualTime').value = getLocalTimeString(now);
+            document.getElementById('manualMl').value = '';
+            document.getElementById('manualNote').value = '';
+            selectManualType(selectedManualType);
+            openModal('addManualModal');
+        }
+
+        // "Cách đây bao lâu" – tính xuyên ngày, không bó trong hôm nay
+        function timeAgoText(ts) {
+            const mins = Math.floor((Date.now() - ts) / 60000);
+            if (mins < 0) return 'giờ ở tương lai';
+            if (mins < 1) return 'vừa xong';
+            if (mins < 60) return `${mins} phút trước`;
+            const h = Math.floor(mins / 60), m = mins % 60;
+            if (h < 24) return `${h}h${m ? String(m).padStart(2, '0') : ''} trước`;
+            const d = Math.floor(h / 24);
+            return d === 1 ? 'hôm qua' : `${d} ngày trước`;
         }
 
         // --- Hiển thị Giao Diện & Thống Kê ---
@@ -1278,24 +1467,18 @@
             renderDailySummaryList();
         }
 
-        function timeAgoText(ts) {
-            const mins = Math.max(0, Math.floor((Date.now() - ts) / 60000));
-            if (mins < 1) return 'Vừa xong';
-            if (mins < 60) return `Cách đây ${mins} phút`;
-            const h = Math.floor(mins / 60), m = mins % 60;
-            if (h < 24) return `Cách đây ${h} giờ${m ? ' ' + m + ' phút' : ''}`;
-            return `Cách đây ${Math.floor(h / 24)} ngày`;
-        }
-
+        // Badge dưới 2 nút lớn: lấy cữ gần nhất TÍNH XUYÊN NGÀY.
+        // 2h sáng vừa ti lúc 23h hôm trước thì phải thấy "23:10 · 3h05 trước",
+        // không phải "Chưa có cữ nào".
         function updateBadges() {
-            // Lần gần nhất (kể cả từ hôm trước), hiện là đã cách đây bao lâu
             const now = Date.now();
-            const sorted = sortNewestFirst(logs.slice()).filter(item => item.timestamp <= now + 60000);
+            const sorted = sortNewestFirst(logs.slice()).filter(item => item.timestamp <= now);
             const lastPump = sorted.find(item => item.type === 'hut');
             const lastFeed = sorted.find(item => item.type === 'ti');
 
-            document.getElementById('lastPumpBadge').textContent = lastPump ? timeAgoText(lastPump.timestamp) : 'Chưa có lần nào';
-            document.getElementById('lastFeedBadge').textContent = lastFeed ? timeAgoText(lastFeed.timestamp) : 'Chưa có lần nào';
+            const text = item => item ? `${item.timeStr} · ${timeAgoText(item.timestamp)}` : 'Chưa có cữ nào';
+            document.getElementById('lastPumpBadge').textContent = text(lastPump);
+            document.getElementById('lastFeedBadge').textContent = text(lastFeed);
         }
 
         function renderDayStatsAndList() {
@@ -1437,8 +1620,8 @@
         }
 
         // --- Chỉnh sửa, Thêm bù & Tiện ích ---
-        // Mức ml chọn nhanh: 60-80-100-120 cho cả Hút và Ti
-        const QUICK_ML = { ti: [60, 80, 100, 120], hut: [60, 80, 100, 120] };
+        // Mức ml chọn nhanh: Ti 40-60-80-100, Hút giữ 60-90-120-150
+        const QUICK_ML = { ti: [40, 60, 80, 100], hut: [60, 90, 120, 150] };
 
         function renderQuickMlButtons(type) {
             document.getElementById('quickMlRow').innerHTML = QUICK_ML[type === 'hut' ? 'hut' : 'ti'].map(v =>
@@ -1462,6 +1645,7 @@
             highlightMilkType(item.milk);
             editDirty = true;
             renderAll();
+            queueUpsert(item);   // vào hàng chờ ngay, thoát app giữa chừng vẫn không mất
         }
 
         function highlightQuickMlButton(val) {
@@ -1488,7 +1672,31 @@
             document.getElementById('milkTypeRow').classList.toggle('hidden', item.type !== 'ti');
             highlightMilkType(item.milk || '');
             editDirty = false;
+            editSnapshot = Object.assign({}, item);   // giữ bản gốc để "Huỷ sửa" trả lại được
+            disarmDelete('editDeleteBtn', 'Xoá cữ');
             openModal('editEventModal');
+        }
+
+        // Trả cữ về đúng như lúc mở hộp sửa
+        function cancelEventEdits() {
+            const id = document.getElementById('editEventId').value;
+            // Chỉ trả lại khi THỰC SỰ đã sửa gì đó. Mở ra xem rồi bấm Huỷ mà vẫn đẩy bản cũ lên
+            // thì sẽ đè mất thay đổi máy kia vừa ghi.
+            const changed = editDirty && editSnapshot && String(editSnapshot.id) === String(id);
+            if (changed) {
+                const idx = logs.findIndex(i => String(i.id) === String(id));
+                if (idx >= 0) {
+                    logs[idx] = normalizeLog(editSnapshot);
+                    queueUpsert(logs[idx]);
+                }
+            }
+            editDirty = false;
+            editSnapshot = null;
+            disarmDelete('editDeleteBtn', 'Xoá cữ');
+            closeModal('editEventModal');
+            renderAll();
+            if (pendingPull) scheduleSync(100);
+            showToast(changed ? '↩️ Đã bỏ các thay đổi' : 'Đã đóng, không sửa gì');
         }
 
         function setQuickMl(val) {
@@ -1519,6 +1727,10 @@
             document.getElementById('selectedDateInput').value = item.dateStr;
             editDirty = true;
             renderAll();
+            // Vào hàng chờ (localStorage) NGAY mỗi lần sửa, để điện thoại tự đóng tab giữa chừng
+            // vẫn không mất. Nhưng chờ 2 giây ngừng gõ mới bắn lên mạng, tránh gửi số dở dang.
+            queueUpsert(item, true);
+            scheduleSync(2000);
         }
 
         // Gửi thay đổi lên Google Sheet một lần khi đóng hộp sửa (không gửi theo từng phím gõ)
@@ -1528,6 +1740,8 @@
             closeModal('editEventModal');
             if (item && editDirty) queueUpsert(item);
             editDirty = false;
+            editSnapshot = null;
+            disarmDelete('editDeleteBtn', 'Xoá cữ');
             if (pendingPull) scheduleSync(100);
             return !!item;
         }
@@ -1552,14 +1766,50 @@
             }
         }
 
+        // Bấm 2 lần mới xoá, giống nút xoá ở Cao&nặng và Nhật ký. Nút nằm sát "Lưu thay đổi"
+        // nên một chạm là xoá thì quá dễ mất cữ lúc nửa đêm.
         function deleteCurrentEvent() {
             const id = document.getElementById('editEventId').value;
+            const item = logs.find(i => String(i.id) === String(id));
+            if (!item) return;
+
+            const btn = document.getElementById('editDeleteBtn');
+            if (btn.dataset.armed !== '1') {
+                btn.dataset.armed = '1';
+                btn.textContent = 'Xoá thật?';   // ngắn để 3 nút không bị chật trên màn hình hẹp
+                clearTimeout(editDeleteTimer);
+                editDeleteTimer = setTimeout(() => disarmDelete('editDeleteBtn', 'Xoá cữ'), 3000);
+                return;
+            }
+            disarmDelete('editDeleteBtn', 'Xoá cữ');
+
+            const removed = Object.assign({}, item);
             logs = logs.filter(i => String(i.id) !== String(id));
             editDirty = false;
+            editSnapshot = null;
             closeModal('editEventModal');
             queueDelete(String(id));
             renderAll();
-            showToast('🗑️ Đã xoá cữ');
+            showToast('🗑️ Đã xoá cữ', [
+                { label: 'Hoàn tác', fn: () => restoreEvent(removed) }
+            ]);
+        }
+
+        function restoreEvent(removed) {
+            const back = normalizeLog(removed);
+            logs = logs.filter(i => String(i.id) !== String(back.id)).concat(back);
+            queueUpsert(back);
+            renderAll();
+            showToast('↩️ Đã lấy lại cữ vừa xoá');
+        }
+
+        let editDeleteTimer = null;
+        function disarmDelete(btnId, label) {
+            clearTimeout(editDeleteTimer);
+            const btn = document.getElementById(btnId);
+            if (!btn) return;
+            btn.dataset.armed = '';
+            btn.textContent = label;
         }
 
         function selectManualType(type) {
@@ -1629,14 +1879,46 @@
         }
 
         let toastTimeout;
-        function showToast(msg) {
+        let toastHandlers = [];
+
+        // showToast('nội dung') hoặc showToast('nội dung', [{ label: 'Hoàn tác', fn: ... }])
+        function showToast(msg, actions) {
             const box = document.getElementById('toastBox');
+            const actBox = document.getElementById('toastActions');
             document.getElementById('toastMessage').textContent = msg;
+
+            toastHandlers = Array.isArray(actions) ? actions : [];
+            // Có nút thì xếp dọc cho dễ đọc trên màn hình điện thoại hẹp
+            box.classList.toggle('flex-col', toastHandlers.length > 0);
+            box.classList.toggle('text-center', toastHandlers.length > 0);
+            if (toastHandlers.length) {
+                actBox.innerHTML = toastHandlers.map((a, i) =>
+                    `<button type="button" onclick="runToastAction(${i})" class="bg-white/95 text-slate-800 px-2.5 py-1 rounded-xl text-[11px] font-bold active:scale-95 transition whitespace-nowrap">${escapeHtml(a.label)}</button>`
+                ).join('');
+                actBox.classList.remove('hidden');
+                actBox.classList.add('flex', 'mt-1.5');
+            } else {
+                actBox.innerHTML = '';
+                actBox.classList.add('hidden');
+                actBox.classList.remove('flex', 'mt-1.5');
+            }
+
             box.classList.remove('hidden');
             clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                box.classList.add('hidden');
-            }, 2600);
+            // Có nút thì để lâu hơn, đủ thời gian bấm lúc đang bế con
+            toastTimeout = setTimeout(hideToast, toastHandlers.length ? 7000 : 2600);
+        }
+
+        function hideToast() {
+            document.getElementById('toastBox').classList.add('hidden');
+            toastHandlers = [];
+        }
+
+        function runToastAction(i) {
+            const a = toastHandlers[i];
+            hideToast();
+            clearTimeout(toastTimeout);
+            if (a && typeof a.fn === 'function') a.fn();
         }
 
         function formatVietnameseDate(dateStr) {
@@ -1654,35 +1936,11 @@
 
         // Khởi chạy ứng dụng khi tải trang
         window.onload = function() {
-            // Tự động tạo Web App Manifest để Samsung/Android nhận diện là App độc lập
-            try {
-                const manifestObj = {
-                    name: "Bé Bánh Mỳ - Nhật Ký Sữa & Ti",
-                    short_name: "Bé Bánh Mỳ",
-                    display: "standalone",
-                    background_color: "#fffdf9",
-                    theme_color: "#fbe8ed",
-                    icons: [{
-                        src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%23fbe8ed'/%3E%3Ccircle cx='60' cy='60' r='44' fill='%23dcf5e9'/%3E%3Ctext x='60' y='78' font-size='56' text-anchor='middle'%3E%F0%9F%A5%96%3C/text%3E%3C/svg%3E",
-                        sizes: "192x192",
-                        type: "image/svg+xml"
-                    }]
-                };
-                const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
-                const manifestLink = document.createElement('link');
-                manifestLink.rel = 'manifest';
-                manifestLink.href = URL.createObjectURL(manifestBlob);
-                document.head.appendChild(manifestLink);
-            } catch (e) {}
+            // Manifest giờ là file thật (manifest.webmanifest), khai báo sẵn trong <head>.
+            // Bản cũ tạo manifest lúc chạy bằng URL.createObjectURL: địa chỉ đó đổi mỗi lần mở app
+            // nên Android không nhận ra là cùng một app, và icon là SVG nên iOS bỏ qua.
 
-            const now = new Date();
-            const todayStr = getLocalDateString(now);
-            const daysVi = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
-            document.getElementById('currentDateDisplay').textContent = `${daysVi[now.getDay()]}, ${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`;
-            
-            document.getElementById('selectedDateInput').value = todayStr;
-            document.getElementById('manualDate').value = todayStr;
-            document.getElementById('manualTime').value = getLocalTimeString(now);
+            refreshDateContext();
 
             loadLogsFromStorage();
             loadGrowth();
@@ -1696,10 +1954,29 @@
 
             // Đồng bộ khi mở app, khi quay lại app, khi có mạng trở lại và mỗi phút một lần
             if (sheetUrl) syncNow(false);
-            document.addEventListener('visibilitychange', () => { if (!document.hidden) { renderAll(); syncNow(false); } });
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden) {
+                    refreshDateContext();   // quay lại app sau nửa đêm: cập nhật lại ngày trước khi vẽ
+                    renderAll();
+                    syncNow(false);
+                }
+            });
             window.addEventListener('online', () => syncNow(false));
             setInterval(() => { if (!document.hidden) syncNow(false); }, 60000);
-            setInterval(() => { if (!document.hidden) updateBadges(); }, 30000);   // cập nhật "cách đây bao lâu" 
+
+            // Đồng hồ nhẹ 30 giây: chỉ cập nhật ngày + số "cách đây bao lâu", KHÔNG gọi đồng bộ.
+            // Để app mở suốt đêm thì số trên badge vẫn nhảy, và qua 00:00 là tự đổi ngày.
+            setInterval(() => {
+                if (document.hidden) return;
+                if (refreshDateContext()) {
+                    renderAll();                                  // sang ngày mới thì vẽ lại cả bảng
+                    if (isGrowthOpen()) renderGrowth();           // và cả các màn phụ đang mở,
+                    if (isOpen('wwView')) renderWonderWeeks();    // để tuổi bé / bước nhảy không kẹt
+                    if (isOpen('diaryView')) renderDiary();
+                } else {
+                    updateBadges();
+                }
+            }, 30000);
         };
     </script>
 </body>
