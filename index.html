@@ -234,6 +234,11 @@
             <button onclick="openDiary()" class="bg-white text-slate-700 px-1 py-2 rounded-xl text-[11px] font-bold shadow-sm border border-pastelPink-200 active:scale-95 transition whitespace-nowrap">📔 Nhật ký bé</button>
         </footer>
 
+        <!-- Dòng bản quyền dưới cùng -->
+        <div class="py-1.5 text-center text-[10px] font-semibold text-slate-400 bg-white/80 border-t border-slate-100">
+            © 2026 BBBBM
+        </div>
+
         <!-- Toast Thông Báo Nhẹ Nhàng -->
         <div id="toastBox" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-800/95 text-white px-4 py-2.5 rounded-2xl shadow-lg text-xs font-bold flex items-center gap-2 transition-all max-w-[92vw]">
             <span id="toastMessage">Đã lưu thành công!</span>
@@ -1620,8 +1625,8 @@
         }
 
         // --- Chỉnh sửa, Thêm bù & Tiện ích ---
-        // Mức ml chọn nhanh: Ti 40-60-80-100, Hút giữ 60-90-120-150
-        const QUICK_ML = { ti: [40, 60, 80, 100], hut: [60, 90, 120, 150] };
+        // Mức ml chọn nhanh: dùng chung 60-80-100-120 cho cả Hút và Ti
+        const QUICK_ML = { ti: [60, 80, 100, 120], hut: [60, 80, 100, 120] };
 
         function renderQuickMlButtons(type) {
             document.getElementById('quickMlRow').innerHTML = QUICK_ML[type === 'hut' ? 'hut' : 'ti'].map(v =>
