@@ -130,7 +130,7 @@
                     </div>
                     <span class="text-lg leading-tight font-bold text-pastelGreen-600 tracking-wide">HÚT SỮA</span>
                     <span class="text-[11px] font-semibold text-pastelGreen-600/80">Bấm để ghi giờ ngay</span>
-                    <div id="lastPumpBadge" class="mt-1.5 bg-white/80 px-2.5 py-0.5 rounded-full text-[11px] font-bold text-pastelGreen-600">
+                    <div id="lastPumpBadge" class="mt-1.5 bg-white/80 px-2 py-0.5 whitespace-nowrap rounded-full text-[11px] font-bold text-pastelGreen-600">
                         Chưa có hôm nay
                     </div>
                 </button>
@@ -149,7 +149,7 @@
                     </div>
                     <span class="text-lg leading-tight font-bold text-pastelPink-600 tracking-wide">CHO BÉ TI</span>
                     <span class="text-[11px] font-semibold text-pastelPink-600/80">Bấm để ghi giờ ngay</span>
-                    <div id="lastFeedBadge" class="mt-1.5 bg-white/80 px-2.5 py-0.5 rounded-full text-[11px] font-bold text-pastelPink-600">
+                    <div id="lastFeedBadge" class="mt-1.5 bg-white/80 px-2 py-0.5 whitespace-nowrap rounded-full text-[11px] font-bold text-pastelPink-600">
                         Chưa có hôm nay
                     </div>
                 </button>
@@ -1278,14 +1278,24 @@
             renderDailySummaryList();
         }
 
-        function updateBadges() {
-            const todayStr = getLocalDateString(new Date());
-            const sorted = sortNewestFirst(logs.slice());
-            const lastPump = sorted.find(item => item.type === 'hut' && item.dateStr === todayStr);
-            const lastFeed = sorted.find(item => item.type === 'ti' && item.dateStr === todayStr);
+        function timeAgoText(ts) {
+            const mins = Math.max(0, Math.floor((Date.now() - ts) / 60000));
+            if (mins < 1) return 'Vừa xong';
+            if (mins < 60) return `Cách đây ${mins} phút`;
+            const h = Math.floor(mins / 60), m = mins % 60;
+            if (h < 24) return `Cách đây ${h} giờ${m ? ' ' + m + ' phút' : ''}`;
+            return `Cách đây ${Math.floor(h / 24)} ngày`;
+        }
 
-            document.getElementById('lastPumpBadge').textContent = lastPump ? `Gần nhất: ${lastPump.timeStr}` : 'Chưa có hôm nay';
-            document.getElementById('lastFeedBadge').textContent = lastFeed ? `Gần nhất: ${lastFeed.timeStr}` : 'Chưa có hôm nay';
+        function updateBadges() {
+            // Lần gần nhất (kể cả từ hôm trước), hiện là đã cách đây bao lâu
+            const now = Date.now();
+            const sorted = sortNewestFirst(logs.slice()).filter(item => item.timestamp <= now + 60000);
+            const lastPump = sorted.find(item => item.type === 'hut');
+            const lastFeed = sorted.find(item => item.type === 'ti');
+
+            document.getElementById('lastPumpBadge').textContent = lastPump ? timeAgoText(lastPump.timestamp) : 'Chưa có lần nào';
+            document.getElementById('lastFeedBadge').textContent = lastFeed ? timeAgoText(lastFeed.timestamp) : 'Chưa có lần nào';
         }
 
         function renderDayStatsAndList() {
@@ -1689,6 +1699,7 @@
             document.addEventListener('visibilitychange', () => { if (!document.hidden) { renderAll(); syncNow(false); } });
             window.addEventListener('online', () => syncNow(false));
             setInterval(() => { if (!document.hidden) syncNow(false); }, 60000);
+            setInterval(() => { if (!document.hidden) updateBadges(); }, 30000);   // cập nhật "cách đây bao lâu" 
         };
     </script>
 </body>
