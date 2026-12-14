@@ -11,7 +11,7 @@
     <meta name="theme-color" content="#fbe8ed">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%23fbe8ed'/%3E%3Ccircle cx='60' cy='60' r='44' fill='%23dcf5e9'/%3E%3Ctext x='60' y='78' font-size='56' text-anchor='middle'%3E%F0%9F%A5%96%3C/text%3E%3C/svg%3E">
     <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%23fbe8ed'/%3E%3Ccircle cx='60' cy='60' r='44' fill='%23dcf5e9'/%3E%3Ctext x='60' y='78' font-size='56' text-anchor='middle'%3E%F0%9F%A5%96%3C/text%3E%3C/svg%3E">
-    <title>Bé Bánh Mỳ - Nhật Ký Sữa & Ti</title>
+    <title>Bé Bánh Mỳ</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
@@ -84,10 +84,10 @@
     <div class="w-full max-w-md bg-cream min-h-screen sm:min-h-[820px] sm:max-h-[90vh] sm:rounded-[36px] shadow-2xl border-0 sm:border-8 sm:border-white flex flex-col justify-between overflow-hidden relative">
         
         <!-- Header -->
-        <header class="bg-gradient-to-r from-pastelGreen-100 via-white to-pastelPink-100 pt-5 pb-4 px-5 shadow-sm rounded-b-3xl relative z-10">
+        <header class="bg-gradient-to-r from-pastelGreen-100 via-white to-pastelPink-100 pt-3 pb-2.5 px-4 shadow-sm rounded-b-3xl relative z-10">
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-3">
-                    <div class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-2xl border-2 border-pastelPink-200">
+                    <div class="w-10 h-10 rounded-2xl bg-white shadow-sm flex items-center justify-center text-xl border-2 border-pastelPink-200">
                         🥖
                     </div>
                     <div>
@@ -99,72 +99,28 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-1.5">
+                    <button onclick="openSheetModal()" aria-label="Kết nối Google Sheet" class="relative bg-white/90 hover:bg-white text-slate-700 w-9 h-9 rounded-2xl text-sm shadow-sm border border-slate-100 flex items-center justify-center transition active:scale-95">
+                        ⚙️
+                        <span id="syncDot" class="hidden absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-white"></span>
+                    </button>
                     <button onclick="openModal('addManualModal')" class="bg-white/90 hover:bg-white text-slate-700 px-3 py-2 rounded-2xl text-xs font-bold shadow-sm border border-slate-100 flex items-center gap-1 transition active:scale-95">
                         <span>➕ Ghi bù</span>
                     </button>
                 </div>
             </div>
 
-            <!-- Thanh Trạng Thái Đồng Bộ Gia Đình (iPhone Bố <-> Samsung Mẹ) -->
-            <div onclick="openModal('familySyncModal')" class="mt-3 bg-white/85 hover:bg-white cursor-pointer rounded-2xl px-3 py-2 border border-pastelGreen-200 flex items-center justify-between shadow-sm transition">
-                <div class="flex items-center gap-2">
-                    <span id="syncStatusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
-                    <span id="syncStatusText" class="text-[11px] font-bold text-slate-700">Đang kết nối đồng bộ gia đình...</span>
-                </div>
-                <span class="text-[11px] font-bold text-pastelGreen-600 bg-pastelGreen-50 px-2 py-0.5 rounded-lg border border-pastelGreen-200">
-                    Mã phòng: <b id="currentRoomBadge">BANHMY</b> ⚙️
-                </span>
-            </div>
         </header>
 
         <!-- Nội dung chính -->
-        <main class="flex-1 overflow-y-auto custom-scrollbar px-4 py-4 space-y-4">
-
-            <!-- Hộp Hẹn Giờ Nhắc Nhở -->
-            <div class="bg-white rounded-3xl p-4 shadow-sm border border-pastelPink-100 relative overflow-hidden">
-                <div class="flex items-center justify-between mb-2.5">
-                    <div class="flex items-center gap-2">
-                        <span class="text-lg">⏰</span>
-                        <span class="font-bold text-sm text-slate-700">Nhắc cữ tiếp theo</span>
-                    </div>
-                    <label class="inline-flex items-center cursor-pointer">
-                        <input type="checkbox" id="autoRemindToggle" checked class="sr-only peer" onchange="toggleAutoRemind()">
-                        <div class="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-pastelGreen-400 relative"></div>
-                        <span class="ml-1.5 text-xs font-semibold text-slate-500">Tự động</span>
-                    </label>
-                </div>
-
-                <!-- Chọn khoảng thời gian nhắc -->
-                <div class="flex items-center gap-1.5 mb-3">
-                    <span class="text-xs text-slate-400 mr-1">Sau:</span>
-                    <button onclick="setReminderInterval(120)" data-interval="120" class="interval-btn flex-1 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 transition">2 giờ</button>
-                    <button onclick="setReminderInterval(150)" data-interval="150" class="interval-btn flex-1 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 transition">2.5 giờ</button>
-                    <button onclick="setReminderInterval(180)" data-interval="180" class="interval-btn flex-1 py-1.5 rounded-xl text-xs font-bold bg-pastelPink-200 text-pastelPink-600 ring-2 ring-pastelPink-300 transition">3 giờ</button>
-                    <button onclick="setReminderInterval(240)" data-interval="240" class="interval-btn flex-1 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 transition">4 giờ</button>
-                    <button onclick="openCustomIntervalModal()" id="customIntervalBtn" class="interval-btn px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 transition">Tuỳ chỉnh</button>
-                </div>
-
-                <!-- Trạng thái đếm ngược -->
-                <div id="reminderStatusBox" class="bg-gradient-to-r from-pastelGreen-50 to-pastelPink-50 rounded-2xl p-3 flex items-center justify-between border border-white">
-                    <div>
-                        <p id="reminderLabel" class="text-xs text-slate-500 font-medium">Chưa có hẹn giờ nào đang chạy</p>
-                        <p id="reminderCountdown" class="text-lg font-bold text-slate-700 tracking-wide">--:--:--</p>
-                    </div>
-                    <div class="flex items-center gap-1.5">
-                        <button id="cancelReminderBtn" onclick="clearReminder()" class="hidden px-3 py-1.5 rounded-xl bg-white text-slate-500 hover:text-rose-500 text-xs font-bold shadow-sm border border-slate-100">
-                            Huỷ
-                        </button>
-                    </div>
-                </div>
-            </div>
+        <main class="flex-1 overflow-y-auto custom-scrollbar px-4 py-3 space-y-3">
 
             <!-- 2 Nút Bấm Lớn: HÚT & TI -->
-            <div class="grid grid-cols-2 gap-3.5 pt-1">
+            <div class="grid grid-cols-2 gap-3">
                 <!-- Nút HÚT SỮA (Xanh Lá Pastel) -->
-                <button onclick="recordEvent('hut')" class="btn-bounce group relative bg-gradient-to-b from-pastelGreen-100 to-pastelGreen-200 hover:from-pastelGreen-200 hover:to-pastelGreen-300 border-2 border-pastelGreen-300 rounded-[28px] p-5 flex flex-col items-center justify-center shadow-md shadow-pastelGreen-100/70 transition-all min-h-[175px]">
-                    <div class="w-16 h-16 rounded-2xl bg-white/90 shadow-sm flex items-center justify-center mb-3 group-hover:scale-105 transition">
+                <button onclick="recordEvent('hut')" class="btn-bounce group relative bg-gradient-to-b from-pastelGreen-100 to-pastelGreen-200 hover:from-pastelGreen-200 hover:to-pastelGreen-300 border-2 border-pastelGreen-300 rounded-[24px] px-3 py-3 flex flex-col items-center justify-center shadow-md shadow-pastelGreen-100/70 transition-all">
+                    <div class="w-11 h-11 rounded-xl bg-white/90 shadow-sm flex items-center justify-center mb-1.5 group-hover:scale-105 transition">
                         <!-- Icon Máy Hút Sữa / Bình Sữa SVG -->
-                        <svg class="w-10 h-10 text-pastelGreen-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <svg class="w-7 h-7 text-pastelGreen-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M9 3h6v3H9z" fill="#bcead5"/>
                             <path d="M10 6h4l2 4v9a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-9l2-4z" fill="#dcf5e9"/>
                             <path d="M12 3V1"/>
@@ -172,18 +128,18 @@
                             <path d="M10 16h2"/>
                         </svg>
                     </div>
-                    <span class="text-xl font-bold text-pastelGreen-600 tracking-wide">HÚT SỮA</span>
-                    <span class="text-[11px] font-semibold text-pastelGreen-600/80 mt-1">Bấm để ghi giờ ngay</span>
-                    <div id="lastPumpBadge" class="mt-2.5 bg-white/80 px-2.5 py-0.5 rounded-full text-[11px] font-bold text-pastelGreen-600">
+                    <span class="text-lg leading-tight font-bold text-pastelGreen-600 tracking-wide">HÚT SỮA</span>
+                    <span class="text-[11px] font-semibold text-pastelGreen-600/80">Bấm để ghi giờ ngay</span>
+                    <div id="lastPumpBadge" class="mt-1.5 bg-white/80 px-2.5 py-0.5 rounded-full text-[11px] font-bold text-pastelGreen-600">
                         Chưa có hôm nay
                     </div>
                 </button>
 
                 <!-- Nút EM BÉ TI (Hồng Pastel) -->
-                <button onclick="recordEvent('ti')" class="btn-bounce group relative bg-gradient-to-b from-pastelPink-100 to-pastelPink-200 hover:from-pastelPink-200 hover:to-pastelPink-300 border-2 border-pastelPink-300 rounded-[28px] p-5 flex flex-col items-center justify-center shadow-md shadow-pastelPink-100/70 transition-all min-h-[175px]">
-                    <div class="w-16 h-16 rounded-2xl bg-white/90 shadow-sm flex items-center justify-center mb-3 group-hover:scale-105 transition">
+                <button onclick="recordEvent('ti')" class="btn-bounce group relative bg-gradient-to-b from-pastelPink-100 to-pastelPink-200 hover:from-pastelPink-200 hover:to-pastelPink-300 border-2 border-pastelPink-300 rounded-[24px] px-3 py-3 flex flex-col items-center justify-center shadow-md shadow-pastelPink-100/70 transition-all">
+                    <div class="w-11 h-11 rounded-xl bg-white/90 shadow-sm flex items-center justify-center mb-1.5 group-hover:scale-105 transition">
                         <!-- Icon Em Bé Ti SVG -->
-                        <svg class="w-10 h-10 text-pastelPink-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <svg class="w-7 h-7 text-pastelPink-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="12" cy="12" r="9" fill="#fbe8ed"/>
                             <path d="M9 10h.01"/>
                             <path d="M15 10h.01"/>
@@ -191,17 +147,17 @@
                             <path d="M12 3a2 2 0 0 1 2 2c0 1.1-.9 2-2 2"/>
                         </svg>
                     </div>
-                    <span class="text-xl font-bold text-pastelPink-600 tracking-wide">CHO BÉ TI</span>
-                    <span class="text-[11px] font-semibold text-pastelPink-600/80 mt-1">Bấm để ghi giờ ngay</span>
-                    <div id="lastFeedBadge" class="mt-2.5 bg-white/80 px-2.5 py-0.5 rounded-full text-[11px] font-bold text-pastelPink-600">
+                    <span class="text-lg leading-tight font-bold text-pastelPink-600 tracking-wide">CHO BÉ TI</span>
+                    <span class="text-[11px] font-semibold text-pastelPink-600/80">Bấm để ghi giờ ngay</span>
+                    <div id="lastFeedBadge" class="mt-1.5 bg-white/80 px-2.5 py-0.5 rounded-full text-[11px] font-bold text-pastelPink-600">
                         Chưa có hôm nay
                     </div>
                 </button>
             </div>
 
-            <!-- Thống Kê Nhanh Hôm Nay -->
-            <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-100">
-                <div class="flex items-center justify-between mb-3">
+            <!-- Thống Kê Nhanh Hôm Nay: bấm ô Hút / Ti để xem từng lần -->
+            <div id="dayStatsCard" class="bg-white rounded-3xl p-3 shadow-sm border border-slate-100">
+                <div class="flex items-center justify-between mb-2">
                     <h2 class="text-sm font-bold text-slate-700 flex items-center gap-1.5">
                         <span>📊</span> Tổng kết trong ngày
                     </h2>
@@ -209,79 +165,56 @@
                 </div>
 
                 <div class="grid grid-cols-2 gap-3">
-                    <div class="bg-pastelGreen-50 border border-pastelGreen-200 rounded-2xl p-3 flex items-center justify-between">
+                    <button type="button" id="pumpStatBtn" onclick="toggleDayList('hut')" class="text-left bg-pastelGreen-50 border-2 border-pastelGreen-200 rounded-2xl px-3 py-2 flex items-center justify-between transition active:scale-[0.98]">
                         <div>
                             <p class="text-xs font-semibold text-pastelGreen-600">Tổng cữ Hút</p>
-                            <p class="text-2xl font-bold text-pastelGreen-600 mt-0.5"><span id="todayPumpCount">0</span> <span class="text-xs font-semibold">lần</span></p>
-                            <p id="todayPumpMl" class="text-xs font-bold text-pastelGreen-600 mt-0.5 transition-all">Tổng: 0 ml</p>
+                            <p class="text-xl font-bold text-pastelGreen-600 leading-tight"><span id="todayPumpCount">0</span> <span class="text-xs font-semibold">lần</span></p>
+                            <p id="todayPumpMl" class="text-xs font-bold text-pastelGreen-600 transition-all">Tổng: 0 ml</p>
                         </div>
-                        <div class="text-2xl">🍼</div>
-                    </div>
-                    <div class="bg-pastelPink-50 border border-pastelPink-200 rounded-2xl p-3 flex items-center justify-between">
+                        <div class="flex flex-col items-center gap-0.5">
+                            <span class="text-2xl">🍼</span>
+                            <span id="pumpStatHint" class="text-[10px] font-bold text-pastelGreen-600">Xem ▾</span>
+                        </div>
+                    </button>
+                    <button type="button" id="feedStatBtn" onclick="toggleDayList('ti')" class="text-left bg-pastelPink-50 border-2 border-pastelPink-200 rounded-2xl px-3 py-2 flex items-center justify-between transition active:scale-[0.98]">
                         <div>
                             <p class="text-xs font-semibold text-pastelPink-600">Tổng cữ Ti</p>
-                            <p class="text-2xl font-bold text-pastelPink-600 mt-0.5"><span id="todayFeedCount">0</span> <span class="text-xs font-semibold">lần</span></p>
-                            <p id="todayFeedMl" class="text-xs font-bold text-pastelPink-600 mt-0.5 transition-all">Tổng: 0 ml</p>
+                            <p class="text-xl font-bold text-pastelPink-600 leading-tight"><span id="todayFeedCount">0</span> <span class="text-xs font-semibold">lần</span></p>
+                            <p id="todayFeedMl" class="text-xs font-bold text-pastelPink-600 transition-all">Tổng: 0 ml</p>
                         </div>
-                        <div class="text-2xl">👶</div>
-                    </div>
+                        <div class="flex flex-col items-center gap-0.5">
+                            <span class="text-2xl">👶</span>
+                            <span id="feedStatHint" class="text-[10px] font-bold text-pastelPink-600">Xem ▾</span>
+                        </div>
+                    </button>
                 </div>
+
+                <!-- Danh sách các lần của mục đang chọn -->
+                <div id="dayLogView" class="hidden mt-2.5 space-y-2 max-h-80 overflow-y-auto custom-scrollbar pr-1"></div>
             </div>
 
-            <!-- Chuyển Tab: Chi tiết trong ngày / Tổng hợp các ngày -->
-            <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-100">
-                <div class="flex bg-slate-100 p-1 rounded-2xl mb-3">
-                    <button id="tabDayBtn" onclick="switchTab('day')" class="flex-1 py-2 rounded-xl text-xs font-bold bg-white text-slate-800 shadow-sm transition">
-                        📝 Chi tiết cữ trong ngày
-                    </button>
-                    <button id="tabSummaryBtn" onclick="switchTab('summary')" class="flex-1 py-2 rounded-xl text-xs font-bold text-slate-500 transition">
-                        📅 Tổng kết từng ngày
-                    </button>
-                </div>
-
-                <!-- Danh sách Chi Tiết Trong Ngày -->
-                <div id="dayLogView" class="space-y-2.5 max-h-64 overflow-y-auto custom-scrollbar pr-1">
-                    <!-- Sẽ được render bằng JS -->
-                </div>
-
-                <!-- Danh sách Tổng Kết Từng Ngày -->
-                <div id="dailySummaryView" class="hidden space-y-2.5 max-h-64 overflow-y-auto custom-scrollbar pr-1">
-                    <!-- Sẽ được render bằng JS -->
-                </div>
+            <!-- Tổng kết từng ngày (cuối trang) -->
+            <div class="bg-white rounded-3xl p-3 shadow-sm border border-slate-100">
+                <h2 class="text-sm font-bold text-slate-700 flex items-center gap-1.5 mb-2">
+                    <span>📅</span> Tổng kết từng ngày
+                </h2>
+                <div id="dailySummaryView" class="space-y-2 max-h-80 overflow-y-auto custom-scrollbar pr-1"></div>
             </div>
 
         </main>
 
         <!-- Footer -->
-        <footer class="py-3 px-5 bg-white/80 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400 font-medium">
-            <span>🍞 Bé Bánh Mỳ hay ăn chóng lớn</span>
-            <button onclick="openModal('clearConfirmModal')" class="text-slate-400 hover:text-rose-500 underline">Xoá dữ liệu</button>
+        <footer class="py-2 px-3 bg-white/80 border-t border-slate-100 grid grid-cols-3 gap-2">
+            <button onclick="openGrowthView()" class="bg-white text-slate-700 px-1 py-2 rounded-xl text-[11px] font-bold shadow-sm border border-pastelGreen-200 active:scale-95 transition whitespace-nowrap">📏 Cao & nặng</button>
+            <button onclick="openWonderWeeks()" class="bg-white text-slate-700 px-1 py-2 rounded-xl text-[11px] font-bold shadow-sm border border-amber-200 active:scale-95 transition whitespace-nowrap">🌟 Wonder Weeks</button>
+            <button onclick="openDiary()" class="bg-white text-slate-700 px-1 py-2 rounded-xl text-[11px] font-bold shadow-sm border border-pastelPink-200 active:scale-95 transition whitespace-nowrap">📔 Nhật ký bé</button>
+            <p class="col-span-3 text-center text-[10px] text-slate-400 font-medium -mt-0.5">© 2026 BBBBM</p>
         </footer>
-        <p class="pb-2 pt-1 text-center text-[10px] text-slate-400 font-medium bg-white/80">© 2026 BBBBM</p>
 
         <!-- Toast Thông Báo Nhẹ Nhàng -->
         <div id="toastBox" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-800/95 text-white px-4 py-2.5 rounded-2xl shadow-lg text-xs font-bold flex items-center gap-2 transition-all">
             <span id="toastIcon">✅</span>
             <span id="toastMessage">Đã lưu thành công!</span>
-        </div>
-
-        <!-- Modal Cảnh Báo Đến Giờ Hút/Ti -->
-        <div id="alarmModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-            <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border-4 border-pastelPink-200 animate-pulse-soft">
-                <div class="w-16 h-16 mx-auto rounded-full bg-pastelPink-100 flex items-center justify-center text-3xl mb-3">
-                    🔔
-                </div>
-                <h3 class="text-lg font-bold text-slate-800 mb-1">Đến giờ cữ mới rồi mẹ ơi!</h3>
-                <p id="alarmModalText" class="text-sm text-slate-600 mb-5">Đã đến lúc hút sữa hoặc cho Bé Bánh Mỳ ti rồi ạ.</p>
-                <div class="flex gap-2">
-                    <button onclick="snoozeAlarm(15)" class="flex-1 py-3 rounded-2xl bg-slate-100 text-slate-700 font-bold text-xs hover:bg-slate-200">
-                        Nhắc lại sau 15p
-                    </button>
-                    <button onclick="dismissAlarm()" class="flex-1 py-3 rounded-2xl bg-pastelPink-500 text-white font-bold text-xs hover:bg-pastelPink-600 shadow-md">
-                        Đã rõ, tắt chuông
-                    </button>
-                </div>
-            </div>
         </div>
 
         <!-- Modal Chỉnh Sửa / Ghi Chú Thêm (ml, ghi chú) -->
@@ -299,13 +232,15 @@
                     </div>
                     <div>
                         <label class="text-xs font-bold text-slate-500 block mb-1">Lượng sữa (ml - chọn nhanh hoặc tự nhập)</label>
-                        <div class="flex gap-1.5 mb-1.5">
-                            <button type="button" onclick="setQuickMl(60)" class="quick-ml-btn flex-1 py-1.5 bg-slate-100 hover:bg-pastelPink-100 rounded-lg text-xs font-bold text-slate-600 transition" data-ml="60">60ml</button>
-                            <button type="button" onclick="setQuickMl(80)" class="quick-ml-btn flex-1 py-1.5 bg-slate-100 hover:bg-pastelPink-100 rounded-lg text-xs font-bold text-slate-600 transition" data-ml="80">80ml</button>
-                            <button type="button" onclick="setQuickMl(100)" class="quick-ml-btn flex-1 py-1.5 bg-slate-100 hover:bg-pastelPink-100 rounded-lg text-xs font-bold text-slate-600 transition" data-ml="100">100ml</button>
-                            <button type="button" onclick="setQuickMl(120)" class="quick-ml-btn flex-1 py-1.5 bg-slate-100 hover:bg-pastelPink-100 rounded-lg text-xs font-bold text-slate-600 transition" data-ml="120">120ml</button>
+                        <div id="quickMlRow" class="flex gap-1.5 mb-1.5"></div>
+                        <input type="number" id="editEventMl" inputmode="numeric" oninput="liveUpdateEventEdits()" placeholder="Hoặc gõ số ml tuỳ chỉnh" min="0" step="5" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold text-slate-700">
+                    </div>
+                    <div id="milkTypeRow" class="hidden">
+                        <label class="text-xs font-bold text-slate-500 block mb-1">Loại sữa</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" id="milkMeBtn" onclick="setMilkType('me')" class="milk-btn py-2 rounded-xl text-xs font-bold border-2 transition">🤱 Sữa mẹ</button>
+                            <button type="button" id="milkPhaBtn" onclick="setMilkType('pha')" class="milk-btn py-2 rounded-xl text-xs font-bold border-2 transition">🍼 Sữa pha</button>
                         </div>
-                        <input type="number" id="editEventMl" oninput="liveUpdateEventEdits()" placeholder="Ví dụ: 60" min="0" step="5" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold text-slate-700">
                     </div>
                     <div>
                         <label class="text-xs font-bold text-slate-500 block mb-1">Ghi chú (ti mẹ, ti bình, ngực trái/phải...)</label>
@@ -364,180 +299,175 @@
             </div>
         </div>
 
-        <!-- Modal Tuỳ Chỉnh Phút Hẹn Giờ -->
-        <div id="customIntervalModal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-            <div class="bg-white rounded-3xl max-w-xs w-full p-5 shadow-xl">
-                <h3 class="text-base font-bold text-slate-800 mb-2">⏰ Tuỳ chỉnh thời gian nhắc</h3>
-                <p class="text-xs text-slate-500 mb-3">Nhập số giờ và số phút kể từ lúc bấm nút:</p>
-                <div class="grid grid-cols-2 gap-2 mb-4">
-                    <div>
-                        <label class="text-xs font-bold text-slate-500 block mb-1">Số giờ</label>
-                        <input type="number" id="customHoursInput" value="3" min="0" max="12" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold text-center">
+        <!-- Màn hình Chiều cao & Cân nặng -->
+        <div id="growthView" class="hidden fixed inset-0 z-40 bg-[#f7f4f0] overflow-y-auto">
+            <div class="w-full max-w-md mx-auto min-h-full bg-cream flex flex-col">
+                <header class="bg-gradient-to-r from-pastelGreen-100 via-white to-pastelPink-100 pt-3 pb-3 px-4 shadow-sm rounded-b-3xl sticky top-0 z-10">
+                    <div class="flex items-center gap-2">
+                        <button onclick="closeGrowthView()" class="shrink-0 whitespace-nowrap bg-white/90 text-slate-700 px-3 py-2 rounded-2xl text-xs font-bold shadow-sm border border-slate-100 active:scale-95 transition">← Quay lại</button>
+                        <div class="min-w-0">
+                            <h2 class="text-base font-bold text-slate-800 leading-tight">📏 Chiều cao & Cân nặng</h2>
+                            <p id="growthAgeLine" class="text-[11px] font-semibold text-slate-500 truncate"></p>
+                        </div>
                     </div>
-                    <div>
-                        <label class="text-xs font-bold text-slate-500 block mb-1">Số phút</label>
-                        <input type="number" id="customMinutesInput" value="0" min="0" max="59" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold text-center">
+                </header>
+
+                <main class="px-4 py-3 space-y-3 flex-1">
+                    <!-- Nhập lần đo -->
+                    <div class="bg-white rounded-3xl p-3 shadow-sm border border-slate-100">
+                        <h3 id="growthFormTitle" class="text-sm font-bold text-slate-700 mb-2">➕ Thêm lần đo</h3>
+                        <input type="hidden" id="growthEditId">
+                        <div class="grid grid-cols-3 gap-2">
+                            <div class="col-span-3">
+                                <label for="growthDate" class="text-xs font-bold text-slate-500 block mb-1">Ngày đo</label>
+                                <input type="date" id="growthDate" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold text-slate-700">
+                            </div>
+                            <div class="col-span-3 grid grid-cols-2 gap-2">
+                                <div>
+                                    <label for="growthHeight" class="text-xs font-bold text-pastelGreen-600 block mb-1">Chiều cao (cm)</label>
+                                    <input type="number" id="growthHeight" inputmode="decimal" step="0.1" min="0" placeholder="VD: 54.5" class="w-full bg-pastelGreen-50 border border-pastelGreen-200 rounded-xl px-3 py-2 text-sm font-bold text-slate-700">
+                                </div>
+                                <div>
+                                    <label for="growthWeight" class="text-xs font-bold text-pastelPink-600 block mb-1">Cân nặng (kg)</label>
+                                    <input type="number" id="growthWeight" inputmode="decimal" step="0.01" min="0" placeholder="VD: 4.35" class="w-full bg-pastelPink-50 border border-pastelPink-200 rounded-xl px-3 py-2 text-sm font-bold text-slate-700">
+                                </div>
+                            </div>
+                            <div class="col-span-3">
+                                <label for="growthNote" class="text-xs font-bold text-slate-500 block mb-1">Ghi chú</label>
+                                <input type="text" id="growthNote" placeholder="VD: khám 1 tháng tại viện" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-700">
+                            </div>
+                        </div>
+                        <div class="flex gap-2 mt-3">
+                            <button id="growthDeleteBtn" onclick="deleteGrowthRecord()" class="hidden px-3 py-2.5 rounded-xl bg-rose-50 text-rose-600 font-bold text-xs">Xoá</button>
+                            <button id="growthCancelBtn" onclick="resetGrowthForm()" class="hidden px-3 py-2.5 rounded-xl bg-slate-100 text-slate-600 font-bold text-xs">Huỷ</button>
+                            <button id="growthSaveBtn" onclick="saveGrowthRecord()" class="flex-1 py-2.5 rounded-xl bg-pastelGreen-500 text-white font-bold text-xs shadow-sm">Lưu lần đo</button>
+                        </div>
                     </div>
-                </div>
-                <div class="flex gap-2">
-                    <button onclick="closeModal('customIntervalModal')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-600 font-bold text-xs">Huỷ</button>
-                    <button onclick="applyCustomInterval()" class="flex-1 py-2.5 rounded-xl bg-pastelPink-500 text-white font-bold text-xs">Áp dụng</button>
-                </div>
+
+                    <!-- Lịch sử -->
+                    <div class="bg-white rounded-3xl p-3 shadow-sm border border-slate-100">
+                        <h3 class="text-sm font-bold text-slate-700 mb-2">🗂️ Lịch sử ghi chép</h3>
+                        <div class="grid grid-cols-[1fr_auto_auto_auto] gap-x-3 px-2 pb-1 text-[10px] font-bold text-slate-400 uppercase tracking-wide">
+                            <span>Ngày · tuổi</span><span class="text-right">Cao</span><span class="text-right">Nặng</span><span></span>
+                        </div>
+                        <div id="growthList" class="space-y-1.5 max-h-80 overflow-y-auto custom-scrollbar"></div>
+                    </div>
+
+                    <!-- Biểu đồ -->
+                    <div class="bg-white rounded-3xl p-3 shadow-sm border border-slate-100">
+                        <h3 class="text-sm font-bold text-slate-700 mb-1">📈 Biểu đồ phát triển theo tuổi</h3>
+                        <p class="text-[11px] text-slate-400 mb-2">Trục ngang: tuổi của bé (tuần), tính từ ngày sinh 30/9/2026.</p>
+                        <div id="growthChart"></div>
+                    </div>
+                </main>
             </div>
         </div>
 
-        <!-- Modal Xác Nhận Xoá Tất Cả -->
-        <div id="clearConfirmModal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-            <div class="bg-white rounded-3xl max-w-xs w-full p-5 text-center shadow-xl">
-                <div class="text-3xl mb-2">⚠️</div>
-                <h3 class="text-base font-bold text-slate-800 mb-1">Xoá toàn bộ lịch sử?</h3>
-                <p class="text-xs text-slate-500 mb-4">Tất cả dữ liệu cữ hút và cữ ti sẽ bị xoá.</p>
-                <div class="flex gap-2">
-                    <button onclick="closeModal('clearConfirmModal')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">Không</button>
-                    <button onclick="clearAllLogs()" class="flex-1 py-2.5 rounded-xl bg-rose-500 text-white font-bold text-xs">Xoá hết</button>
-                </div>
+        <!-- Màn hình Wonder Weeks -->
+        <div id="wwView" class="hidden fixed inset-0 z-40 bg-[#f7f4f0] overflow-y-auto">
+            <div class="w-full max-w-md mx-auto min-h-full bg-cream flex flex-col">
+                <header class="bg-gradient-to-r from-pastelGreen-100 via-white to-pastelPink-100 pt-3 pb-3 px-4 shadow-sm rounded-b-3xl sticky top-0 z-10">
+                    <div class="flex items-center gap-2">
+                        <button onclick="closeOverlay('wwView')" class="shrink-0 whitespace-nowrap bg-white/90 text-slate-700 px-3 py-2 rounded-2xl text-xs font-bold shadow-sm border border-slate-100 active:scale-95 transition">← Quay lại</button>
+                        <div class="min-w-0">
+                            <h2 class="text-base font-bold text-slate-800 leading-tight">🌟 Wonder Weeks</h2>
+                            <p id="wwAgeLine" class="text-[11px] font-semibold text-slate-500 truncate"></p>
+                        </div>
+                    </div>
+                </header>
+                <main class="px-4 py-3 space-y-3 flex-1">
+                    <div id="wwNow"></div>
+
+                    <div class="bg-white rounded-3xl p-3 shadow-sm border border-slate-100">
+                        <div class="flex items-end gap-2">
+                            <div class="flex-1">
+                                <label for="wwDueDate" class="text-xs font-bold text-slate-500 block mb-1">Ngày dự sinh (mốc tính bước nhảy)</label>
+                                <input type="date" id="wwDueDate" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold text-slate-700">
+                            </div>
+                            <button onclick="saveDueDate()" class="px-3 py-2.5 rounded-xl bg-pastelGreen-500 text-white font-bold text-xs shadow-sm">Lưu</button>
+                        </div>
+                        <p class="text-[11px] text-slate-400 mt-1.5 leading-snug">Bước nhảy tính theo <b>ngày dự sinh</b>, không theo ngày sinh. Bé sinh sớm hay muộn so với dự sinh thì các bước nhảy cũng lệch theo.</p>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-3 shadow-sm border border-slate-100">
+                        <h3 class="text-sm font-bold text-slate-700 mb-2">🗓️ Lịch 10 bước nhảy</h3>
+                        <div id="wwTimeline" class="space-y-2"></div>
+                        <p class="text-[10px] text-slate-400 mt-2 leading-snug">Mốc tuần theo sách và trang chính thức The Wonder Weeks (tính từ ngày dự sinh). Đây là thời điểm dự kiến, mỗi bé có thể sớm hoặc muộn hơn vài ngày đến 1–2 tuần.</p>
+                    </div>
+                </main>
             </div>
         </div>
 
-        <!-- Modal Cài Đặt Mã Phòng Gia Đình (Đồng bộ đám mây) -->
-        <div id="familySyncModal" onclick="handleBackdropClick(event, 'familySyncModal')" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-            <div class="bg-white rounded-3xl max-w-xs w-full p-5 shadow-2xl" onclick="event.stopPropagation()">
+        <!-- Màn hình Nhật ký cho bé -->
+        <div id="diaryView" class="hidden fixed inset-0 z-40 bg-[#f7f4f0] overflow-y-auto">
+            <div class="w-full max-w-md mx-auto min-h-full bg-cream flex flex-col">
+                <header class="bg-gradient-to-r from-pastelGreen-100 via-white to-pastelPink-100 pt-3 pb-3 px-4 shadow-sm rounded-b-3xl sticky top-0 z-10">
+                    <div class="flex items-center gap-2">
+                        <button onclick="closeOverlay('diaryView')" class="shrink-0 whitespace-nowrap bg-white/90 text-slate-700 px-3 py-2 rounded-2xl text-xs font-bold shadow-sm border border-slate-100 active:scale-95 transition">← Quay lại</button>
+                        <div class="min-w-0">
+                            <h2 class="text-base font-bold text-slate-800 leading-tight">📔 Nhật ký của bé</h2>
+                            <p id="diaryCountLine" class="text-[11px] font-semibold text-slate-500 truncate"></p>
+                        </div>
+                    </div>
+                </header>
+                <main class="px-4 py-3 space-y-3 flex-1">
+                    <div class="bg-white rounded-3xl p-3 shadow-sm border border-slate-100">
+                        <h3 id="diaryFormTitle" class="text-sm font-bold text-slate-700 mb-2">✍️ Viết nhật ký</h3>
+                        <input type="hidden" id="diaryEditId">
+                        <label for="diaryDate" class="text-xs font-bold text-slate-500 block mb-1">Ngày</label>
+                        <input type="date" id="diaryDate" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold text-slate-700 mb-2">
+                        <div id="diaryTagRow" class="grid grid-cols-4 gap-1.5 mb-2"></div>
+                        <textarea id="diaryText" rows="4" placeholder="Hôm nay bé..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-700 leading-relaxed"></textarea>
+                        <div class="flex gap-2 mt-2">
+                            <button id="diaryDeleteBtn" onclick="deleteDiaryEntry()" class="hidden px-3 py-2.5 rounded-xl bg-rose-50 text-rose-600 font-bold text-xs">Xoá</button>
+                            <button id="diaryCancelBtn" onclick="resetDiaryForm()" class="hidden px-3 py-2.5 rounded-xl bg-slate-100 text-slate-600 font-bold text-xs">Huỷ</button>
+                            <button id="diarySaveBtn" onclick="saveDiaryEntry()" class="flex-1 py-2.5 rounded-xl bg-pastelGreen-500 text-white font-bold text-xs shadow-sm">Lưu nhật ký</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-3 shadow-sm border border-slate-100">
+                        <div id="diaryFilterRow" class="flex gap-1.5 overflow-x-auto pb-2 custom-scrollbar"></div>
+                        <div id="diaryList" class="space-y-2"></div>
+                    </div>
+                </main>
+            </div>
+        </div>
+
+        <!-- Modal Kết Nối Google Sheet -->
+        <div id="sheetModal" onclick="handleBackdropClick(event, 'sheetModal')" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+            <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl" onclick="event.stopPropagation()">
                 <div class="flex items-center justify-between mb-2">
-                    <h3 class="text-base font-bold text-slate-800">👨‍👩‍👧 Đồng bộ & Sao lưu Gia Đình</h3>
-                    <button onclick="closeModal('familySyncModal')" class="text-slate-400 hover:text-slate-600 text-lg font-bold">✕</button>
+                    <h3 class="text-base font-bold text-slate-800">📗 Kết nối Google Sheet</h3>
+                    <button onclick="closeModal('sheetModal')" class="text-slate-400 hover:text-slate-600 text-lg font-bold">✕</button>
                 </div>
                 <p class="text-xs text-slate-500 mb-3 leading-relaxed">
-                    Đặt chung <b>Mã Gia Đình</b> để đồng bộ giữa iPhone của bố và Samsung của mẹ. Ngoài ra anh chị có thể bắn dữ liệu nhanh qua Zalo bất cứ lúc nào:
+                    Dán đường link Web App lấy từ Apps Script (kết thúc bằng <b>/exec</b>). Mỗi lần bấm Hút/Ti, app tự ghi vào bảng tính. Máy bố và máy mẹ dán cùng một link là dùng chung dữ liệu.
                 </p>
-                <div class="mb-3">
-                    <label class="text-xs font-bold text-slate-600 block mb-1">Mã phòng gia đình (Viết liền, không dấu)</label>
-                    <input type="text" id="familyRoomInput" value="BANHMY" placeholder="VD: BANHMY2026" class="w-full bg-slate-50 border-2 border-pastelGreen-300 rounded-xl px-3 py-2 text-sm font-bold text-center uppercase tracking-wider text-slate-800">
-                </div>
-                <div class="grid grid-cols-2 gap-2 mb-3 pt-2 border-t border-slate-100">
-                    <button onclick="copyBackupData()" class="py-2 px-2 rounded-xl bg-pastelPink-50 border border-pastelPink-200 text-pastelPink-600 font-bold text-[11px]">
-                        📋 Copy dữ liệu gửi vợ
-                    </button>
-                    <button onclick="pasteBackupData()" class="py-2 px-2 rounded-xl bg-pastelGreen-50 border border-pastelGreen-200 text-pastelGreen-600 font-bold text-[11px]">
-                        📥 Dán dữ liệu từ vợ
-                    </button>
-                </div>
+                <label for="sheetUrlInput" class="text-xs font-bold text-slate-600 block mb-1">Link Web App</label>
+                <input type="url" id="sheetUrlInput" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" autocapitalize="off" spellcheck="false" class="w-full bg-slate-50 border-2 border-pastelGreen-300 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800 mb-2">
+                <p id="sheetStatus" class="text-[11px] font-semibold text-slate-500 mb-3 min-h-[16px]"></p>
+                <a id="openSheetLink" href="#" target="_blank" rel="noopener" class="hidden mb-3 text-center py-2 rounded-xl bg-pastelGreen-50 border border-pastelGreen-200 text-pastelGreen-600 font-bold text-xs">Mở bảng tính Google Sheet ↗</a>
                 <div class="flex gap-2">
-                    <button onclick="closeModal('familySyncModal')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-600 font-bold text-xs">Đóng</button>
-                    <button onclick="changeFamilyRoom()" class="flex-1 py-2.5 rounded-xl bg-pastelGreen-500 text-white font-bold text-xs shadow-sm">Lưu mã phòng</button>
+                    <button onclick="syncNow(true)" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-600 font-bold text-xs">Đồng bộ ngay</button>
+                    <button onclick="saveSheetUrl()" class="flex-1 py-2.5 rounded-xl bg-pastelGreen-500 text-white font-bold text-xs shadow-sm">Lưu & kết nối</button>
                 </div>
             </div>
         </div>
 
     </div>
 
-    <!-- Tích hợp Đồng Bộ Đám Mây Thời Gian Thực cho Gia Đình -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-        let db = null;
-        let auth = null;
-        let currentUser = null;
-        let unsubscribeRoom = null;
-        let appId = typeof __app_id !== 'undefined' ? __app_id : 'be-banh-my-family-app';
-
-        async function initFamilyCloudSync() {
-            try {
-                if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-                    window.updateSyncBadgeUI('local', 'Đang lưu trên máy này (Chế độ Offline)');
-                    return;
-                }
-
-                const firebaseConfig = JSON.parse(__firebase_config);
-                const app = initializeApp(firebaseConfig);
-                auth = getAuth(app);
-                db = getFirestore(app);
-
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-
-                onAuthStateChanged(auth, (user) => {
-                    currentUser = user;
-                    if (user) {
-                        subscribeToFamilyRoom(window.getFamilyRoomCode());
-                    }
-                });
-            } catch (err) {
-                window.updateSyncBadgeUI('local', 'Lưu nội bộ trên điện thoại');
-            }
-        }
-
-        function subscribeToFamilyRoom(roomCode) {
-            if (!db || !currentUser) return;
-            if (unsubscribeRoom) unsubscribeRoom();
-
-            const docId = 'room_' + roomCode.toLowerCase().replace(/[^a-z0-9_-]/g, '');
-            const roomDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'family_rooms', docId);
-
-            window.updateSyncBadgeUI('connecting', 'Đang đồng bộ dữ liệu...');
-
-            unsubscribeRoom = onSnapshot(roomDocRef, (snapshot) => {
-                window.updateSyncBadgeUI('online', 'Đã đồng bộ Bố & Mẹ • Thời gian thực');
-                if (snapshot.exists()) {
-                    const data = snapshot.data();
-                    if (data && typeof data.logsJson === 'string') {
-                        try {
-                            const remoteLogs = JSON.parse(data.logsJson);
-                            if (Array.isArray(remoteLogs)) {
-                                window.applyRemoteLogs(remoteLogs, data.nextReminderTimestamp, data.nextReminderType);
-                            }
-                        } catch (e) {}
-                    }
-                } else {
-                    // Nếu phòng mới chưa có dữ liệu trên mây, đẩy dữ liệu hiện có lên
-                    window.pushLogsToCloud();
-                }
-            }, (error) => {
-                window.updateSyncBadgeUI('local', 'Chế độ lưu trên máy');
-            });
-        }
-
-        window.pushLogsToCloud = async function() {
-            if (!db || !currentUser) return;
-            try {
-                const roomCode = window.getFamilyRoomCode();
-                const docId = 'room_' + roomCode.toLowerCase().replace(/[^a-z0-9_-]/g, '');
-                const roomDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'family_rooms', docId);
-                const payload = window.getSyncPayload();
-                await setDoc(roomDocRef, {
-                    logsJson: JSON.stringify(payload.logs),
-                    nextReminderTimestamp: payload.nextReminderTimestamp || null,
-                    nextReminderType: payload.nextReminderType || null,
-                    updatedAt: Date.now(),
-                    updatedBy: currentUser.uid
-                });
-            } catch (e) {}
-        };
-
-        window.reconnectFamilyRoom = function(newRoomCode) {
-            subscribeToFamilyRoom(newRoomCode);
-        };
-
-        initFamilyCloudSync();
-    </script>
-
     <script>
         const STORAGE_KEY = 'be_banh_my_logs_v1';
-        const ROOM_STORAGE_KEY = 'be_banh_my_room_code_v1';
+        const SHEET_URL_KEY = 'be_banh_my_sheet_url_v1';
+        const OUTBOX_KEY = 'be_banh_my_outbox_v1';
+        const MIGRATED_KEY = 'be_banh_my_sheet_migrated_v1';
+        const SHEET_LINK_KEY = 'be_banh_my_sheet_link_v1';
+        // Link Web App Apps Script của gia đình (gắn sẵn để mở app là đồng bộ ngay)
+        const DEFAULT_SHEET_URL = 'https://script.google.com/macros/s/AKfycbxY8PlHNmbD7FTL51vhmyAYdk-lnoFUNf9w5zoo2ruulcUJySwNsH7B3FmBbb1Rwks0/exec';
         let logs = [];
-        let familyRoomCode = 'BANHMY';
-        let isApplyingRemote = false;
-        let reminderIntervalMinutes = 180; // Mặc định 3 tiếng (180 phút)
-        let autoRemindEnabled = true;
-        let nextReminderTimestamp = null;
-        let nextReminderType = null;
-        let countdownTimerId = null;
-        let currentTab = 'day';
+        let dayListType = null; // 'hut' | 'ti' | null: mục đang mở trong Tổng kết trong ngày
         let selectedManualType = 'hut';
+        let editDirty = false;
 
         // Hàm lấy chuỗi ngày YYYY-MM-DD theo giờ địa phương
         function getLocalDateString(dateObj = new Date()) {
@@ -554,124 +484,40 @@
             return `${hours}:${mins}`;
         }
 
-        // Lưu & Tải dữ liệu từ localStorage để không bị mất khi sửa hoặc tải lại trang
+        // Tính lại mốc thời gian từ ngày + giờ để sắp xếp luôn đúng
+        function computeTimestamp(item) {
+            try {
+                const [y, mo, d] = String(item.dateStr).split('-').map(Number);
+                const [h, mi] = String(item.timeStr).split(':').map(Number);
+                const t = new Date(y, mo - 1, d, h, mi).getTime();
+                if (!isNaN(t)) return t;
+            } catch (e) {}
+            return Number(item.timestamp) || 0;
+        }
+
+        function normalizeLog(item) {
+            return {
+                id: String(item.id),
+                type: item.type === 'hut' ? 'hut' : 'ti',
+                dateStr: item.dateStr,
+                timeStr: item.timeStr,
+                timestamp: computeTimestamp(item),
+                ml: parseMlValue(item.ml),
+                note: item.note ? String(item.note) : '',
+                milk: item.milk === 'me' || item.milk === 'pha' ? item.milk : ''
+            };
+        }
+
+        // Gần nhất lên trước: ngày mới nhất, giờ muộn nhất ở trên cùng
+        function sortNewestFirst(list) {
+            return list.sort((a, b) => b.timestamp - a.timestamp || String(b.id).localeCompare(String(a.id)));
+        }
+
+        // Lưu bản sao trên máy để app mở nhanh và vẫn ghi được khi mất mạng
         function saveLogsToStorage() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
             } catch (e) {}
-            if (!isApplyingRemote && typeof window.pushLogsToCloud === 'function') {
-                window.pushLogsToCloud();
-            }
-        }
-
-        // --- Các hàm hỗ trợ Đồng Bộ Gia Đình & Cài App ---
-        window.getFamilyRoomCode = function() {
-            try {
-                const saved = localStorage.getItem(ROOM_STORAGE_KEY);
-                if (saved) familyRoomCode = saved;
-            } catch (e) {}
-            return familyRoomCode;
-        };
-
-        window.getSyncPayload = function() {
-            return {
-                logs: logs,
-                nextReminderTimestamp: nextReminderTimestamp,
-                nextReminderType: nextReminderType
-            };
-        };
-
-        window.applyRemoteLogs = function(remoteLogs, remoteReminderTs, remoteReminderType) {
-            isApplyingRemote = true;
-            logs = remoteLogs.map(item => ({
-                ...item,
-                ml: parseMlValue(item.ml)
-            }));
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
-            } catch (e) {}
-
-            // Đồng bộ cả bộ đếm ngược nhắc cữ giữa máy bố và máy mẹ
-            if (remoteReminderTs && remoteReminderTs > Date.now()) {
-                nextReminderTimestamp = remoteReminderTs;
-                nextReminderType = remoteReminderType || 'hut';
-                const targetDate = new Date(nextReminderTimestamp);
-                const targetTimeStr = getLocalTimeString(targetDate);
-                const typeText = nextReminderType === 'hut' ? 'Hút sữa' : 'Cho bé ti';
-                document.getElementById('reminderLabel').innerHTML = `Dự kiến cữ <b>${typeText}</b> tiếp theo lúc <b>${targetTimeStr}</b>`;
-                document.getElementById('cancelReminderBtn').classList.remove('hidden');
-                if (countdownTimerId) clearInterval(countdownTimerId);
-                updateCountdownDisplay();
-                countdownTimerId = setInterval(updateCountdownDisplay, 1000);
-            }
-
-            renderAll();
-            isApplyingRemote = false;
-        };
-
-        window.updateSyncBadgeUI = function(state, text) {
-            const dot = document.getElementById('syncStatusDot');
-            const label = document.getElementById('syncStatusText');
-            if (!dot || !label) return;
-            label.textContent = text;
-            if (state === 'online') {
-                dot.className = 'w-2.5 h-2.5 rounded-full bg-pastelGreen-500';
-            } else if (state === 'connecting') {
-                dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse';
-            } else {
-                dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-400';
-            }
-        };
-
-        function changeFamilyRoom() {
-            const raw = document.getElementById('familyRoomInput').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
-            if (!raw) {
-                showToast('⚠️ Vui lòng nhập mã phòng hợp lệ');
-                return;
-            }
-            familyRoomCode = raw;
-            try {
-                localStorage.setItem(ROOM_STORAGE_KEY, familyRoomCode);
-            } catch (e) {}
-            document.getElementById('currentRoomBadge').textContent = familyRoomCode;
-            closeModal('familySyncModal');
-            if (typeof window.reconnectFamilyRoom === 'function') {
-                window.reconnectFamilyRoom(familyRoomCode);
-            }
-            showToast(`👨‍👩‍👧 Đã chuyển sang phòng: ${familyRoomCode}`);
-        }
-
-        // Sao lưu & đồng bộ nhanh qua bộ nhớ tạm (Zalo) khi chạy hoàn toàn độc lập
-        function copyBackupData() {
-            try {
-                const payload = JSON.stringify({ logs, nextReminderTimestamp, nextReminderType });
-                const tempInput = document.createElement('textarea');
-                tempInput.value = payload;
-                document.body.appendChild(tempInput);
-                tempInput.select();
-                document.execCommand('copy');
-                document.body.removeChild(tempInput);
-                showToast('📋 Đã copy toàn bộ lịch sử! Anh gửi tin nhắn qua Zalo cho vợ nhé.');
-            } catch (e) {
-                showToast('⚠️ Không thể copy dữ liệu');
-            }
-        }
-
-        function pasteBackupData() {
-            const raw = prompt('Dán đoạn mã dữ liệu từ Zalo của vợ/chồng vào đây:');
-            if (!raw) return;
-            try {
-                const parsed = JSON.parse(raw.trim());
-                if (parsed && Array.isArray(parsed.logs)) {
-                    window.applyRemoteLogs(parsed.logs, parsed.nextReminderTimestamp, parsed.nextReminderType);
-                    closeModal('familySyncModal');
-                    showToast('✅ Đã đồng bộ toàn bộ lịch sử thành công!');
-                } else {
-                    showToast('⚠️ Dữ liệu không đúng định dạng');
-                }
-            } catch (e) {
-                showToast('⚠️ Mã dữ liệu không hợp lệ');
-            }
         }
 
         function loadLogsFromStorage() {
@@ -680,10 +526,9 @@
                 if (raw) {
                     const parsed = JSON.parse(raw);
                     if (Array.isArray(parsed)) {
-                        logs = parsed.map(item => ({
-                            ...item,
-                            ml: parseMlValue(item.ml)
-                        }));
+                        logs = parsed
+                            .filter(item => !String(item.id).startsWith('sample-'))
+                            .map(normalizeLog);
                         return true;
                     }
                 }
@@ -699,39 +544,682 @@
             return isNaN(num) || num < 0 ? 0 : num;
         }
 
-        // Khởi tạo dữ liệu mẫu lần đầu tiên nếu chưa có dữ liệu lưu trữ
-        function seedSampleData() {
-            if (loadLogsFromStorage()) return;
+        // ================= ĐỒNG BỘ GOOGLE SHEET =================
+        // Mỗi thay đổi (thêm / sửa / xoá) được xếp vào hàng chờ trên máy,
+        // rồi gửi lên Google Sheet. Mất mạng thì giữ lại, có mạng gửi tiếp.
+        let sheetUrl = '';
+        let outbox = [];
+        let syncing = false;
+        let syncAgain = false;
+        let lastSyncAt = 0;
+        let lastSyncError = '';
+        let pendingPull = false;
+        let syncTimer = null;
 
-            const now = new Date();
-            const todayStr = getLocalDateString(now);
+        function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+        function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
-            const threeHoursAgo = new Date(now.getTime() - 3 * 60 * 60 * 1000);
-            const twoHoursAgo = new Date(now.getTime() - 2 * 60 * 60 * 1000);
+        function saveOutbox() { lsSet(OUTBOX_KEY, JSON.stringify(outbox)); }
+        function loadOutbox() {
+            try { const o = JSON.parse(lsGet(OUTBOX_KEY) || '[]'); outbox = Array.isArray(o) ? o : []; } catch (e) { outbox = []; }
+        }
 
-            if (getLocalDateString(threeHoursAgo) === todayStr) {
-                logs.push({
-                    id: 'sample-1',
-                    type: 'hut',
-                    dateStr: todayStr,
-                    timeStr: getLocalTimeString(threeHoursAgo),
-                    timestamp: threeHoursAgo.getTime(),
-                    ml: 110,
-                    note: 'Hút cả 2 bên'
-                });
+        function logPayload(item) {
+            return { id: item.id, type: item.type, dateStr: item.dateStr, timeStr: item.timeStr, ml: parseMlValue(item.ml), note: item.note || '', milk: item.milk || '' };
+        }
+
+        function queueUpsert(item, noSchedule) {
+            outbox = outbox.filter(o => o.id !== item.id);
+            outbox.push({ op: 'upsert', id: item.id, log: logPayload(item) });
+            saveOutbox();
+            updateSyncDot();
+            if (!noSchedule) scheduleSync();
+        }
+
+        function queueDelete(id) {
+            outbox = outbox.filter(o => o.id !== id);
+            outbox.push({ op: 'delete', id: id });
+            saveOutbox();
+            updateSyncDot();
+            scheduleSync();
+        }
+
+        function scheduleSync(delay = 600) {
+            clearTimeout(syncTimer);
+            syncTimer = setTimeout(() => syncNow(false), delay);
+        }
+
+        function isEditOpen() {
+            const el = document.getElementById('editEventModal');
+            return el && !el.classList.contains('hidden');
+        }
+
+        async function syncNow(manual) {
+            if (!sheetUrl) {
+                if (manual) setSheetStatus('Chưa có link. Dán link Web App rồi bấm "Lưu & kết nối".', 'warn');
+                updateSyncDot();
+                return;
             }
-            if (getLocalDateString(twoHoursAgo) === todayStr) {
-                logs.push({
-                    id: 'sample-2',
-                    type: 'ti',
-                    dateStr: todayStr,
-                    timeStr: getLocalTimeString(twoHoursAgo),
-                    timestamp: twoHoursAgo.getTime(),
-                    ml: 60,
-                    note: 'Bé ti ngoan'
+            if (syncing) { syncAgain = true; return; }
+            syncing = true;
+            if (manual) setSheetStatus('Đang đồng bộ...', 'muted');
+            const sent = outbox.slice();
+            const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            const timeout = setTimeout(() => controller && controller.abort(), 25000);
+            try {
+                const res = await fetch(sheetUrl, {
+                    method: 'POST',
+                    body: JSON.stringify({ action: 'sync', ops: sent.map(o => o.op === 'upsert' ? { op: 'upsert', log: o.log } : o.op === 'delete' ? { op: 'delete', id: o.id } : o) }),
+                    redirect: 'follow',
+                    signal: controller ? controller.signal : undefined
                 });
+                const data = await res.json();
+                if (!data || !data.ok) throw new Error((data && data.error) || 'Google Sheet không phản hồi đúng');
+
+                // Bỏ những thay đổi đã gửi thành công khỏi hàng chờ.
+                // Apps Script bản cũ chưa biết chiều cao/cân nặng: giữ các lần đo lại, chờ cập nhật mã.
+                const serverHasGrowth = Array.isArray(data.growth);
+                const serverHasDiary = Array.isArray(data.diary) && data.settings && typeof data.settings === 'object';
+                const keepForOldServer = o => (!serverHasGrowth && (o.op === 'gupsert' || o.op === 'gdelete'))
+                    || (!serverHasDiary && (o.op === 'dupsert' || o.op === 'ddelete' || o.op === 'setting'));
+                outbox = outbox.filter(o => !sent.includes(o) || keepForOldServer(o));
+                saveOutbox();
+                growthServerOutdated = !serverHasGrowth || !serverHasDiary;
+                if (serverHasDiary) { applyServerSettings(data.settings); if (!isDiaryEditing()) applyServerDiary(data.diary); }
+                if (serverHasGrowth && !isGrowthEditing()) applyServerGrowth(data.growth);
+
+                // Lần đầu kết nối: đẩy dữ liệu cũ đang có trên máy lên bảng
+                const serverLogs = Array.isArray(data.logs) ? data.logs : [];
+                if (!lsGet(MIGRATED_KEY)) {
+                    const serverIds = new Set(serverLogs.map(l => String(l.id)));
+                    const extra = logs.filter(l => !serverIds.has(String(l.id)) && !outbox.some(o => o.id === l.id));
+                    extra.forEach(l => queueUpsert(l, true));
+                    lsSet(MIGRATED_KEY, '1');
+                    if (extra.length) syncAgain = true;
+                }
+
+                if (data.sheetUrl) { lsSet(SHEET_LINK_KEY, data.sheetUrl); showSheetLink(data.sheetUrl); }
+                lastSyncAt = Date.now();
+                lastSyncError = '';
+
+                if (isEditOpen()) {
+                    pendingPull = true;
+                } else {
+                    applyServerLogs(serverLogs);
+                }
+                if (manual) setSheetStatus(`✅ Đã đồng bộ lúc ${getLocalTimeString(new Date())} · ${serverLogs.length} dòng trên bảng tính`, 'ok');
+            } catch (err) {
+                lastSyncError = (err && err.name === 'AbortError') ? 'Mạng chậm, chưa gửi được' : (navigator.onLine === false ? 'Đang mất mạng' : 'Chưa kết nối được Google Sheet');
+                if (manual) setSheetStatus(`⚠️ ${lastSyncError}. Kiểm tra lại link /exec và quyền truy cập "Bất kỳ ai".`, 'warn');
+            } finally {
+                clearTimeout(timeout);
+                syncing = false;
+                updateSyncDot();
+                if (syncAgain) { syncAgain = false; scheduleSync(200); }
             }
-            saveLogsToStorage();
+        }
+
+        // Dữ liệu trên Google Sheet là gốc; các thay đổi chưa gửi trên máy được giữ lại
+        function applyServerLogs(serverLogs) {
+            const map = new Map();
+            serverLogs.forEach(l => { const n = normalizeLog(l); map.set(n.id, n); });
+            outbox.forEach(o => {
+                if (o.op === 'upsert') map.set(o.id, normalizeLog(o.log));
+                else if (o.op === 'delete') map.delete(o.id);
+            });
+            logs = Array.from(map.values());
+            pendingPull = false;
+            renderAll();
+        }
+
+        function updateSyncDot() {
+            const dot = document.getElementById('syncDot');
+            if (!dot) return;
+            if (!sheetUrl) {
+                dot.className = 'absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-white';
+            } else if (lastSyncError && outbox.length) {
+                dot.className = 'absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-white';
+            } else if (outbox.length) {
+                dot.className = 'absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-white';
+            } else {
+                dot.className = 'hidden';
+            }
+        }
+
+        function setSheetStatus(text, tone) {
+            const el = document.getElementById('sheetStatus');
+            if (!el) return;
+            el.textContent = text;
+            el.className = 'text-[11px] font-semibold mb-3 min-h-[16px] ' +
+                (tone === 'ok' ? 'text-pastelGreen-600' : tone === 'warn' ? 'text-rose-500' : 'text-slate-500');
+        }
+
+        function showSheetLink(url) {
+            const a = document.getElementById('openSheetLink');
+            if (!a) return;
+            if (url) { a.href = url; a.classList.remove('hidden'); a.classList.add('block'); }
+            else { a.classList.add('hidden'); a.classList.remove('block'); }
+        }
+
+        function describeSyncState() {
+            if (!sheetUrl) return ['Chưa kết nối. Dữ liệu đang chỉ nằm trên máy này.', 'warn'];
+            if (outbox.length && lastSyncError) return [`⚠️ ${lastSyncError}. Còn ${outbox.length} thay đổi chờ gửi, app sẽ tự gửi khi có mạng.`, 'warn'];
+            if (outbox.length) return [`Còn ${outbox.length} thay đổi đang chờ gửi...`, 'muted'];
+            if (growthServerOutdated) return ['⚠️ Apps Script đang là bản cũ: nhật ký cữ vẫn đồng bộ, nhưng chiều cao/cân nặng, nhật ký bé, ngày dự sinh chưa lưu lên Sheet. Dán Code.gs mới và triển khai Phiên bản mới.', 'warn'];
+            if (lastSyncAt) return [`✅ Đã đồng bộ lúc ${getLocalTimeString(new Date(lastSyncAt))}`, 'ok'];
+            return ['Đã có link, đang chờ đồng bộ lần đầu...', 'muted'];
+        }
+
+        function openSheetModal() {
+            document.getElementById('sheetUrlInput').value = sheetUrl;
+            const [t, tone] = describeSyncState();
+            setSheetStatus(t, tone);
+            showSheetLink(lsGet(SHEET_LINK_KEY));
+            openModal('sheetModal');
+        }
+
+        function saveSheetUrl() {
+            const raw = document.getElementById('sheetUrlInput').value.trim();
+            if (raw && !/^https:\/\/script\.google\.com\/.+\/exec$/.test(raw)) {
+                setSheetStatus('⚠️ Link chưa đúng. Link phải bắt đầu bằng https://script.google.com/ và kết thúc bằng /exec', 'warn');
+                return;
+            }
+            if (raw !== sheetUrl) {
+                sheetUrl = raw;
+                lsSet(SHEET_URL_KEY, sheetUrl);
+                try { localStorage.removeItem(MIGRATED_KEY); localStorage.removeItem(SHEET_LINK_KEY); } catch (e) {}
+                showSheetLink('');
+                lastSyncAt = 0; lastSyncError = '';
+            }
+            updateSyncDot();
+            if (!sheetUrl) { setSheetStatus('Đã ngắt kết nối Google Sheet.', 'muted'); return; }
+            syncNow(true);
+        }
+
+        // ================= CHIỀU CAO & CÂN NẶNG =================
+        const GROWTH_KEY = 'be_banh_my_growth_v1';
+        const BIRTH_DATE = '2026-09-30';
+        let growth = [];               // { id, dateStr, height, weight, note }
+        let growthServerOutdated = false;
+
+        function loadGrowth() {
+            try { const g = JSON.parse(lsGet(GROWTH_KEY) || '[]'); growth = Array.isArray(g) ? g.map(normalizeGrowth) : []; } catch (e) { growth = []; }
+        }
+        function saveGrowth() { lsSet(GROWTH_KEY, JSON.stringify(growth)); }
+
+        function normalizeGrowth(r) {
+            const num = v => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isNaN(n) || n < 0 ? 0 : n; };
+            return { id: String(r.id), dateStr: r.dateStr, height: Math.round(num(r.height) * 10) / 10, weight: Math.round(num(r.weight) * 100) / 100, note: r.note ? String(r.note) : '' };
+        }
+
+        // Số ngày tuổi tính từ ngày sinh
+        function ageDays(dateStr) {
+            const [y, m, d] = dateStr.split('-').map(Number);
+            const [by, bm, bd] = BIRTH_DATE.split('-').map(Number);
+            return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(by, bm - 1, bd)) / 86400000);
+        }
+        function ageText(days) {
+            if (days < 0) return 'trước ngày sinh';
+            if (days === 0) return 'lúc sinh';
+            const w = Math.floor(days / 7), d = days % 7;
+            return (w ? w + ' tuần' : '') + (w && d ? ' ' : '') + (d ? d + ' ngày' : '');
+        }
+        const fmtNum = (v, digits) => v > 0 ? v.toLocaleString('vi-VN', { minimumFractionDigits: 0, maximumFractionDigits: digits }) : '—';
+
+        function queueGrowthUpsert(rec) {
+            outbox = outbox.filter(o => o.id !== rec.id);
+            outbox.push({ op: 'gupsert', id: rec.id, rec: { id: rec.id, dateStr: rec.dateStr, height: rec.height, weight: rec.weight, note: rec.note } });
+            saveOutbox(); updateSyncDot(); scheduleSync();
+        }
+        function queueGrowthDelete(id) {
+            outbox = outbox.filter(o => o.id !== id);
+            outbox.push({ op: 'gdelete', id });
+            saveOutbox(); updateSyncDot(); scheduleSync();
+        }
+
+        function applyServerGrowth(list) {
+            const map = new Map();
+            list.forEach(r => { const n = normalizeGrowth(r); map.set(n.id, n); });
+            outbox.forEach(o => {
+                if (o.op === 'gupsert') map.set(o.id, normalizeGrowth(o.rec));
+                else if (o.op === 'gdelete') map.delete(o.id);
+            });
+            growth = Array.from(map.values());
+            saveGrowth();
+            if (isGrowthOpen()) renderGrowth();
+        }
+
+        function isGrowthOpen() { return !document.getElementById('growthView').classList.contains('hidden'); }
+        function isGrowthEditing() { return isGrowthOpen() && !!document.getElementById('growthEditId').value; }
+
+        function openGrowthView() {
+            resetGrowthForm();
+            renderGrowth();
+            const el = document.getElementById('growthView');
+            el.classList.remove('hidden');
+            el.scrollTop = 0;
+            document.body.style.overflow = 'hidden';
+        }
+        function closeGrowthView() {
+            document.getElementById('growthView').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function resetGrowthForm() {
+            document.getElementById('growthEditId').value = '';
+            document.getElementById('growthDate').value = getLocalDateString();
+            document.getElementById('growthHeight').value = '';
+            document.getElementById('growthWeight').value = '';
+            document.getElementById('growthNote').value = '';
+            document.getElementById('growthFormTitle').textContent = '➕ Thêm lần đo';
+            document.getElementById('growthSaveBtn').textContent = 'Lưu lần đo';
+            document.getElementById('growthDeleteBtn').classList.add('hidden');
+            document.getElementById('growthCancelBtn').classList.add('hidden');
+        }
+
+        function editGrowthRecord(id) {
+            const r = growth.find(g => g.id === id);
+            if (!r) return;
+            document.getElementById('growthEditId').value = r.id;
+            document.getElementById('growthDate').value = r.dateStr;
+            document.getElementById('growthHeight').value = r.height > 0 ? r.height : '';
+            document.getElementById('growthWeight').value = r.weight > 0 ? r.weight : '';
+            document.getElementById('growthNote').value = r.note || '';
+            document.getElementById('growthFormTitle').textContent = '✎ Sửa lần đo';
+            document.getElementById('growthSaveBtn').textContent = 'Cập nhật';
+            document.getElementById('growthDeleteBtn').classList.remove('hidden');
+            document.getElementById('growthCancelBtn').classList.remove('hidden');
+            document.getElementById('growthView').scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function saveGrowthRecord() {
+            const dateStr = document.getElementById('growthDate').value;
+            const height = parseFloat(String(document.getElementById('growthHeight').value).replace(',', '.')) || 0;
+            const weight = parseFloat(String(document.getElementById('growthWeight').value).replace(',', '.')) || 0;
+            const note = document.getElementById('growthNote').value.trim();
+            if (!dateStr) { showToast('⚠️ Chọn ngày đo'); return; }
+            if (!height && !weight) { showToast('⚠️ Nhập chiều cao hoặc cân nặng'); return; }
+            if (height > 150 || weight > 50) { showToast('⚠️ Kiểm tra lại số: chiều cao tính bằng cm, cân nặng bằng kg'); return; }
+            const editId = document.getElementById('growthEditId').value;
+            const rec = normalizeGrowth({ id: editId || 'g-' + Date.now() + '-' + Math.random().toString(36).substr(2, 4), dateStr, height, weight, note });
+            growth = growth.filter(g => g.id !== rec.id).concat(rec);
+            saveGrowth();
+            queueGrowthUpsert(rec);
+            resetGrowthForm();
+            renderGrowth();
+            showToast(editId ? '✅ Đã cập nhật lần đo' : '✅ Đã lưu lần đo');
+        }
+
+        function deleteGrowthRecord() {
+            const id = document.getElementById('growthEditId').value;
+            if (!id) return;
+            const btn = document.getElementById('growthDeleteBtn');
+            if (btn.dataset.armed !== '1') {           // bấm 2 lần mới xoá, tránh lỡ tay
+                btn.dataset.armed = '1'; btn.textContent = 'Bấm lần nữa để xoá';
+                setTimeout(() => { btn.dataset.armed = ''; btn.textContent = 'Xoá'; }, 3000);
+                return;
+            }
+            btn.dataset.armed = ''; btn.textContent = 'Xoá';
+            growth = growth.filter(g => g.id !== id);
+            saveGrowth();
+            queueGrowthDelete(id);
+            resetGrowthForm();
+            renderGrowth();
+            showToast('🗑️ Đã xoá lần đo');
+        }
+
+        function renderGrowth() {
+            const today = ageDays(getLocalDateString());
+            document.getElementById('growthAgeLine').textContent =
+                `Bé được ${ageText(today)} · ${today} ngày tuổi` +
+                (growthServerOutdated ? ' · ⚠️ chưa lưu được lên Sheet' : '');
+
+            const sorted = growth.slice().sort((a, b) => b.dateStr.localeCompare(a.dateStr));
+            const list = document.getElementById('growthList');
+            if (!sorted.length) {
+                list.innerHTML = `<div class="text-center py-6 text-slate-400"><p class="text-xs font-semibold">Chưa có lần đo nào.</p><p class="text-[11px] mt-0.5">Nên nhập số đo lúc sinh (ngày 30/09/2026) làm mốc đầu tiên.</p></div>`;
+            } else {
+                list.innerHTML = sorted.map((r, i) => {
+                    const prev = sorted.slice(i + 1).find(p => p.weight > 0 && r.weight > 0);
+                    const prevH = sorted.slice(i + 1).find(p => p.height > 0 && r.height > 0);
+                    const dW = prev ? r.weight - prev.weight : null;
+                    const dH = prevH ? r.height - prevH.height : null;
+                    const delta = (v, u, dg) => v === null ? '' : `<span class="block text-[10px] font-semibold ${v >= 0 ? 'text-slate-400' : 'text-rose-500'}">${v >= 0 ? '+' : ''}${v.toLocaleString('vi-VN', { maximumFractionDigits: dg })}${u}</span>`;
+                    const [y, m, d] = r.dateStr.split('-');
+                    return `
+                        <div onclick="editGrowthRecord('${r.id}')" class="cursor-pointer grid grid-cols-[1fr_auto_auto_auto] gap-x-3 items-center bg-slate-50 hover:bg-slate-100 border border-slate-200/80 rounded-xl px-2 py-1.5">
+                            <div class="min-w-0">
+                                <p class="text-xs font-bold text-slate-800">${d}/${m}/${y}</p>
+                                <p class="text-[10px] font-semibold text-slate-400 truncate">${ageText(ageDays(r.dateStr))}${r.note ? ' · ' + escapeHtml(r.note) : ''}</p>
+                            </div>
+                            <div class="text-right text-xs font-bold text-pastelGreen-600 whitespace-nowrap">${fmtNum(r.height, 1)}${r.height > 0 ? ' cm' : ''}${delta(dH, ' cm', 1)}</div>
+                            <div class="text-right text-xs font-bold text-pastelPink-600 whitespace-nowrap">${fmtNum(r.weight, 2)}${r.weight > 0 ? ' kg' : ''}${delta(dW, ' kg', 2)}</div>
+                            <span class="text-[11px] font-bold text-slate-400">Sửa ✎</span>
+                        </div>`;
+                }).join('');
+            }
+            renderGrowthChart();
+        }
+
+        // Biểu đồ: 2 ô xếp chồng dùng chung trục tuổi (tuần) – cân nặng ở trên, chiều cao ở dưới
+        function renderGrowthChart() {
+            const box = document.getElementById('growthChart');
+            const pts = growth.filter(r => ageDays(r.dateStr) >= 0).map(r => ({ x: ageDays(r.dateStr) / 7, h: r.height, w: r.weight, dateStr: r.dateStr }))
+                .sort((a, b) => a.x - b.x);
+            if (pts.filter(p => p.h > 0 || p.w > 0).length < 1) {
+                box.innerHTML = `<p class="text-center text-[11px] text-slate-400 py-6">Nhập từ 2 lần đo trở lên để thấy đường phát triển.</p>`;
+                return;
+            }
+            const xMax = Math.max(4, Math.ceil(Math.max(...pts.map(p => p.x), ageDays(getLocalDateString()) / 7)));
+            const W = 340, padL = 40, padR = 14, plotW = W - padL - padR;
+            const sx = x => padL + (x / xMax) * plotW;
+            const niceStep = (span) => { const raw = span / 4; const p = Math.pow(10, Math.floor(Math.log10(raw))); const n = raw / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p; };
+            const xStep = xMax <= 8 ? 1 : xMax <= 20 ? 2 : xMax <= 52 ? 4 : 8;
+
+            const panel = (key, label, unit, color, fill, digits, showX) => {
+                const data = pts.filter(p => p[key] > 0);
+                const H = showX ? 150 : 128, padT = 22, padB = showX ? 30 : 10, plotH = H - padT - padB;
+                if (!data.length) {
+                    return `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block"><text x="${padL}" y="14" font-size="11" font-weight="700" fill="${color}">${label} (${unit})</text><text x="${W / 2}" y="${H / 2}" text-anchor="middle" font-size="11" fill="#94a3b8">Chưa có số đo</text></svg>`;
+                }
+                let lo = Math.min(...data.map(p => p[key])), hi = Math.max(...data.map(p => p[key]));
+                if (hi - lo < (key === 'w' ? 1 : 4)) { const mid = (hi + lo) / 2, half = key === 'w' ? 0.5 : 2; lo = mid - half; hi = mid + half; }
+                const step = niceStep(hi - lo);
+                lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+                const sy = v => padT + plotH - ((v - lo) / (hi - lo)) * plotH;
+                let g = `<text x="${padL}" y="13" font-size="11" font-weight="700" fill="${color}">${label} (${unit})</text>`;
+                for (let v = lo; v <= hi + step / 2; v += step) {
+                    const y = sy(v).toFixed(1);
+                    g += `<line x1="${padL}" x2="${W - padR}" y1="${y}" y2="${y}" stroke="#eef2f6" stroke-width="1"/>`;
+                    g += `<text x="${padL - 6}" y="${(+y + 3.5).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#94a3b8">${v.toLocaleString('vi-VN', { maximumFractionDigits: 2 })}</text>`;
+                }
+                for (let x = 0; x <= xMax; x += xStep) {
+                    g += `<line x1="${sx(x).toFixed(1)}" x2="${sx(x).toFixed(1)}" y1="${padT}" y2="${padT + plotH}" stroke="#f3f5f8" stroke-width="1"/>`;
+                    if (showX) g += `<text x="${sx(x).toFixed(1)}" y="${padT + plotH + 13}" text-anchor="middle" font-size="9.5" fill="#94a3b8">${x}</text>`;
+                }
+                if (showX) g += `<text x="${padL + plotW / 2}" y="${H - 3}" text-anchor="middle" font-size="9.5" fill="#64748b">Tuổi (tuần)</text>`;
+                const line = data.map((p, i) => `${i ? 'L' : 'M'}${sx(p.x).toFixed(1)},${sy(p[key]).toFixed(1)}`).join(' ');
+                if (data.length > 1) {
+                    const area = `${line} L${sx(data[data.length - 1].x).toFixed(1)},${padT + plotH} L${sx(data[0].x).toFixed(1)},${padT + plotH} Z`;
+                    g += `<path d="${area}" fill="${fill}" stroke="none"/>`;
+                    g += `<path d="${line}" fill="none" stroke="${color}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
+                }
+                data.forEach((p, i) => {
+                    const last = i === data.length - 1;
+                    g += `<circle cx="${sx(p.x).toFixed(1)}" cy="${sy(p[key]).toFixed(1)}" r="${last ? 4.2 : 3}" fill="${last ? color : '#fff'}" stroke="${color}" stroke-width="1.8"/>`;
+                });
+                const lp = data[data.length - 1];
+                const lx = sx(lp.x), anchor = lx > W - 70 ? 'end' : 'start', dx = anchor === 'end' ? -7 : 7;
+                g += `<text x="${(lx + dx).toFixed(1)}" y="${(sy(lp[key]) - 7).toFixed(1)}" text-anchor="${anchor}" font-size="10.5" font-weight="700" fill="${color}">${lp[key].toLocaleString('vi-VN', { maximumFractionDigits: digits })} ${unit}</text>`;
+                return `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block" role="img" aria-label="${label} theo tuổi">${g}</svg>`;
+            };
+
+            box.innerHTML = panel('w', 'Cân nặng', 'kg', '#be4161', 'rgba(240,176,193,0.22)', 2, false)
+                + `<div class="h-1"></div>`
+                + panel('h', 'Chiều cao', 'cm', '#318664', 'rgba(146,218,185,0.22)', 1, true);
+        }
+
+        // ================= CÀI ĐẶT DÙNG CHUNG (ngày dự sinh) =================
+        const SETTINGS_KEY = 'be_banh_my_settings_v1';
+        let settings = {};
+        function loadSettings() { try { settings = JSON.parse(lsGet(SETTINGS_KEY) || '{}') || {}; } catch (e) { settings = {}; } }
+        function saveSettingsLocal() { lsSet(SETTINGS_KEY, JSON.stringify(settings)); }
+        function queueSetting(key, value) {
+            const id = 'setting:' + key;
+            outbox = outbox.filter(o => o.id !== id);
+            outbox.push({ op: 'setting', id, key, value });
+            saveOutbox(); updateSyncDot(); scheduleSync();
+        }
+        function applyServerSettings(server) {
+            const merged = Object.assign({}, server || {});
+            outbox.forEach(o => { if (o.op === 'setting') merged[o.key] = o.value; });
+            settings = merged; saveSettingsLocal();
+            if (isOpen('wwView')) renderWonderWeeks();
+        }
+        function getDueDate() { return /^\d{4}-\d{2}-\d{2}$/.test(settings.dueDate || '') ? settings.dueDate : BIRTH_DATE; }
+
+        function isOpen(id) { const el = document.getElementById(id); return el && !el.classList.contains('hidden'); }
+        function openOverlay(id) { const el = document.getElementById(id); el.classList.remove('hidden'); el.scrollTop = 0; document.body.style.overflow = 'hidden'; }
+        function closeOverlay(id) { document.getElementById(id).classList.add('hidden'); document.body.style.overflow = ''; }
+
+        const dayDiff = (a, b) => { const p = s => { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d); }; return Math.round((p(a) - p(b)) / 86400000); };
+        const addDays = (iso, n) => { const [y, m, d] = iso.split('-').map(Number); const t = new Date(Date.UTC(y, m - 1, d) + n * 86400000); return t.toISOString().slice(0, 10); };
+        const dm = iso => { const [, m, d] = iso.split('-'); return `${d}/${m}`; };
+        const dmy = iso => { const [y, m, d] = iso.split('-'); return `${d}/${m}/${y}`; };
+
+        // ================= WONDER WEEKS =================
+        // start/peak: tuần tính từ ngày dự sinh. Leap 1-8: tuần bắt đầu theo trang chính thức thewonderweeks.com;
+        // tuần đỉnh (peak) theo bảng phổ biến 5-8-12-19-26-37-46-55-64-75. Leap 9-10 chỉ có tuần đỉnh, khoảng bắt đầu là ước tính.
+        const LEAPS = [
+            { n: 1, start: 4, peak: 5, vi: 'Thế giới cảm giác thay đổi', en: 'Changing Sensations', learn: 'Các giác quan và tiêu hoá phát triển nhanh, bé phản ứng với người xung quanh nhiều hơn.' },
+            { n: 2, start: 7, peak: 8, vi: 'Thế giới khuôn mẫu', en: 'Patterns', learn: 'Bé bắt đầu nhận ra những hình dạng cố định, ví dụ phát hiện ra bàn tay của mình.' },
+            { n: 3, start: 11, peak: 12, vi: 'Thế giới chuyển động mượt mà', en: 'Smooth Transitions', learn: 'Cử động bớt cứng, bé chơi với giọng nói và phát âm khác đi.' },
+            { n: 4, start: 14, peak: 19, vi: 'Thế giới sự kiện', en: 'Events', learn: 'Bé dõi theo được chuỗi chuyển động ngắn như quả bóng nảy, và tự làm chuỗi động tác ngắn.' },
+            { n: 5, start: 22, peak: 26, vi: 'Thế giới các mối quan hệ', en: 'Relationships', learn: 'Bé hiểu vị trí và khoảng cách giữa người với đồ vật.' },
+            { n: 6, start: 33, peak: 37, vi: 'Thế giới phân loại', en: 'Categories', learn: 'Bé phân biệt được những thứ giống nhau, ví dụ con chó với con ngựa.' },
+            { n: 7, start: 41, peak: 46, vi: 'Thế giới trình tự', en: 'Sequences', learn: 'Bé nối được 2–3 bước của một việc với nhau.' },
+            { n: 8, start: 50, peak: 55, vi: 'Thế giới chương trình', en: 'Programs', learn: 'Bé hiểu một chuỗi hành động là một việc trọn vẹn, như rửa bát.' },
+            { n: 9, start: null, peak: 64, vi: 'Thế giới nguyên tắc', en: 'Principles', learn: 'Bé linh hoạt hơn trong cách làm, thử nhiều cách khác nhau để đạt điều mình muốn.' },
+            { n: 10, start: null, peak: 75, vi: 'Thế giới hệ thống', en: 'Systems', learn: 'Bé hiểu các hệ thống quen thuộc như gia đình, nề nếp, và nhận ra mình là một cá nhân.' }
+        ];
+
+        // Khoảng ngày của từng bước nhảy (tính theo ngày dự sinh)
+        function leapWindows() {
+            const due = getDueDate();
+            return LEAPS.map(L => {
+                const startWeek = L.start ?? (L.peak - 4);          // 9-10: ước tính bắt đầu ~4 tuần trước đỉnh
+                return Object.assign({}, L, { from: addDays(due, Math.round(startWeek * 7)), to: addDays(due, Math.round(L.peak * 7) + 6), estimated: L.start === null });
+            });
+        }
+        function leapOn(iso) { return leapWindows().find(w => iso >= w.from && iso <= w.to) || null; }
+
+        function openWonderWeeks() { renderWonderWeeks(); document.getElementById('wwDueDate').value = getDueDate(); openOverlay('wwView'); }
+
+        function saveDueDate() {
+            const v = document.getElementById('wwDueDate').value;
+            if (!v) { showToast('⚠️ Chọn ngày dự sinh'); return; }
+            if (Math.abs(dayDiff(v, BIRTH_DATE)) > 42) { showToast('⚠️ Ngày dự sinh lệch ngày sinh quá 6 tuần, kiểm tra lại'); return; }
+            settings.dueDate = v; saveSettingsLocal(); queueSetting('dueDate', v);
+            renderWonderWeeks(); showToast('✅ Đã lưu ngày dự sinh');
+        }
+
+        function renderWonderWeeks() {
+            const today = getLocalDateString();
+            const due = getDueDate();
+            const wDue = dayDiff(today, due) / 7;
+            document.getElementById('wwAgeLine').textContent =
+                `Tuần thứ ${Math.max(0, Math.floor(wDue)) + 1} tính từ dự sinh ${dmy(due)}` + (due !== BIRTH_DATE ? ` · ${ageText(ageDays(today))} tuổi` : '');
+
+            const wins = leapWindows();
+            const cur = wins.find(w => today >= w.from && today <= w.to);
+            const next = wins.find(w => w.from > today);
+            const box = document.getElementById('wwNow');
+            if (cur) {
+                const left = dayDiff(cur.to, today);
+                box.innerHTML = `
+                    <div class="rounded-3xl p-3.5 border-2 border-amber-300 bg-gradient-to-br from-amber-50 to-pastelPink-50 shadow-sm">
+                        <p class="text-[11px] font-bold text-amber-700 uppercase tracking-wide">🌪️ Đang trong bước nhảy ${cur.n}</p>
+                        <p class="text-lg font-bold text-slate-800 leading-tight mt-0.5">${cur.vi}</p>
+                        <p class="text-[11px] font-semibold text-slate-500">${cur.en} · ${dm(cur.from)} – ${dm(cur.to)}${cur.estimated ? ' (ước tính)' : ''} · còn khoảng ${left} ngày</p>
+                        <p class="text-xs text-slate-700 mt-2"><b>Bé đang học:</b> ${cur.learn}</p>
+                        <p class="text-xs text-slate-700 mt-1"><b>Thường gặp:</b> bé quấy và khóc nhiều hơn, bám mẹ, ngủ và bú thất thường hơn mấy hôm trước.</p>
+                        <button onclick="openDiary('quay')" class="mt-2.5 w-full py-2 rounded-xl bg-white border border-amber-200 text-amber-700 font-bold text-xs">✍️ Ghi lại hôm nay bé thế nào</button>
+                    </div>`;
+            } else if (next) {
+                const until = dayDiff(next.from, today);
+                box.innerHTML = `
+                    <div class="rounded-3xl p-3.5 border-2 border-pastelGreen-200 bg-pastelGreen-50 shadow-sm">
+                        <p class="text-[11px] font-bold text-pastelGreen-600 uppercase tracking-wide">☀️ Giai đoạn yên ổn</p>
+                        <p class="text-sm font-bold text-slate-800 mt-1">Bước nhảy ${next.n} – ${next.vi}</p>
+                        <p class="text-xs text-slate-600">dự kiến bắt đầu khoảng <b>${dmy(next.from)}</b>${next.estimated ? ' (ước tính)' : ''}, còn <b>${until} ngày</b>.</p>
+                    </div>`;
+            } else {
+                box.innerHTML = `<div class="rounded-3xl p-3.5 border-2 border-pastelGreen-200 bg-pastelGreen-50 text-sm font-bold text-slate-700">🎉 Bé đã qua cả 10 bước nhảy.</div>`;
+            }
+
+            document.getElementById('wwTimeline').innerHTML = wins.map(w => {
+                const state = today > w.to ? 'done' : (today >= w.from ? 'now' : 'next');
+                const notes = diary.filter(d => d.dateStr >= w.from && d.dateStr <= w.to).length;
+                const pill = state === 'done' ? '<span class="px-2 py-0.5 rounded-lg bg-slate-200 text-slate-500 text-[10px] font-bold">Đã qua</span>'
+                    : state === 'now' ? '<span class="px-2 py-0.5 rounded-lg bg-amber-200 text-amber-800 text-[10px] font-bold">Đang diễn ra</span>'
+                    : '<span class="px-2 py-0.5 rounded-lg bg-pastelGreen-100 text-pastelGreen-600 text-[10px] font-bold">Sắp tới</span>';
+                const weeks = w.estimated ? `quanh tuần ${w.peak}` : `tuần ${w.start}–${w.peak}`;
+                return `
+                    <div class="flex gap-2.5 rounded-2xl border ${state === 'now' ? 'border-amber-300 bg-amber-50' : 'border-slate-200/80 bg-slate-50'} px-2.5 py-2 ${state === 'done' ? 'opacity-70' : ''}">
+                        <div class="w-8 h-8 shrink-0 rounded-xl ${state === 'now' ? 'bg-amber-300 text-amber-900' : state === 'done' ? 'bg-slate-200 text-slate-500' : 'bg-white text-slate-700 border border-slate-200'} flex items-center justify-center text-sm font-bold">${w.n}</div>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <p class="text-xs font-bold text-slate-800 truncate">${w.vi}</p>${pill}
+                            </div>
+                            <p class="text-[10px] font-semibold text-slate-400">${w.en} · ${weeks} · ${dm(w.from)}/${w.from.slice(2, 4)} – ${dm(w.to)}/${w.to.slice(2, 4)}${w.estimated ? ' (ước tính)' : ''}</p>
+                            <p class="text-[11px] text-slate-600 mt-0.5 leading-snug">${w.learn}</p>
+                            ${notes ? `<button onclick="openDiary(null, '${w.from}', '${w.to}')" class="mt-1 text-[10px] font-bold text-pastelPink-600">📔 ${notes} ghi chép trong bước nhảy này →</button>` : ''}
+                        </div>
+                    </div>`;
+            }).join('');
+        }
+
+        // ================= NHẬT KÝ CỦA BÉ =================
+        const DIARY_KEY = 'be_banh_my_diary_v1';
+        const DIARY_TAGS = {
+            moc: { label: 'Cột mốc', icon: '⭐', cls: 'bg-amber-100 text-amber-700 border-amber-300' },
+            suckhoe: { label: 'Sức khoẻ', icon: '🩺', cls: 'bg-sky-100 text-sky-700 border-sky-300' },
+            quay: { label: 'Quấy', icon: '😣', cls: 'bg-pastelPink-100 text-pastelPink-600 border-pastelPink-300' },
+            khac: { label: 'Ghi chép', icon: '📝', cls: 'bg-pastelGreen-100 text-pastelGreen-600 border-pastelGreen-300' }
+        };
+        let diary = [];                 // { id, dateStr, tag, text }
+        let diaryTag = 'khac';
+        let diaryFilter = 'all';
+        let diaryRange = null;          // lọc theo khoảng ngày của 1 bước nhảy
+
+        function loadDiary() { try { const d = JSON.parse(lsGet(DIARY_KEY) || '[]'); diary = Array.isArray(d) ? d.map(normalizeDiary) : []; } catch (e) { diary = []; } }
+        function saveDiaryLocal() { lsSet(DIARY_KEY, JSON.stringify(diary)); }
+        function normalizeDiary(r) { return { id: String(r.id), dateStr: r.dateStr, tag: DIARY_TAGS[r.tag] ? r.tag : 'khac', text: String(r.text || '') }; }
+        function isDiaryEditing() { return isOpen('diaryView') && (!!document.getElementById('diaryEditId').value || !!document.getElementById('diaryText').value.trim()); }
+
+        function applyServerDiary(list) {
+            const map = new Map();
+            list.forEach(r => { const n = normalizeDiary(r); map.set(n.id, n); });
+            outbox.forEach(o => {
+                if (o.op === 'dupsert') map.set(o.id, normalizeDiary(o.rec));
+                else if (o.op === 'ddelete') map.delete(o.id);
+            });
+            diary = Array.from(map.values());
+            saveDiaryLocal();
+            if (isOpen('diaryView')) renderDiary();
+            if (isOpen('wwView')) renderWonderWeeks();
+        }
+
+        function openDiary(tag, from, to) {
+            if (isOpen('wwView')) closeOverlay('wwView');
+            resetDiaryForm();
+            if (tag) setDiaryTag(tag);
+            diaryFilter = 'all';
+            diaryRange = from && to ? { from, to } : null;
+            renderDiary();
+            openOverlay('diaryView');
+        }
+
+        function setDiaryTag(tag) {
+            diaryTag = tag;
+            document.getElementById('diaryTagRow').innerHTML = Object.entries(DIARY_TAGS).map(([k, t]) =>
+                `<button type="button" onclick="setDiaryTag('${k}')" class="py-1.5 rounded-xl text-[11px] font-bold border-2 ${k === diaryTag ? t.cls : 'bg-white text-slate-500 border-slate-200'}">${t.icon} ${t.label}</button>`
+            ).join('');
+        }
+
+        function resetDiaryForm() {
+            document.getElementById('diaryEditId').value = '';
+            document.getElementById('diaryDate').value = getLocalDateString();
+            document.getElementById('diaryText').value = '';
+            document.getElementById('diaryFormTitle').textContent = '✍️ Viết nhật ký';
+            document.getElementById('diarySaveBtn').textContent = 'Lưu nhật ký';
+            document.getElementById('diaryDeleteBtn').classList.add('hidden');
+            document.getElementById('diaryCancelBtn').classList.add('hidden');
+            setDiaryTag('khac');
+        }
+
+        function editDiaryEntry(id) {
+            const r = diary.find(d => d.id === id);
+            if (!r) return;
+            document.getElementById('diaryEditId').value = r.id;
+            document.getElementById('diaryDate').value = r.dateStr;
+            document.getElementById('diaryText').value = r.text;
+            setDiaryTag(r.tag);
+            document.getElementById('diaryFormTitle').textContent = '✎ Sửa nhật ký';
+            document.getElementById('diarySaveBtn').textContent = 'Cập nhật';
+            document.getElementById('diaryDeleteBtn').classList.remove('hidden');
+            document.getElementById('diaryCancelBtn').classList.remove('hidden');
+            document.getElementById('diaryView').scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function saveDiaryEntry() {
+            const dateStr = document.getElementById('diaryDate').value;
+            const text = document.getElementById('diaryText').value.trim();
+            if (!dateStr) { showToast('⚠️ Chọn ngày'); return; }
+            if (!text) { showToast('⚠️ Viết vài dòng nội dung'); return; }
+            const editId = document.getElementById('diaryEditId').value;
+            const rec = normalizeDiary({ id: editId || 'd-' + Date.now() + '-' + Math.random().toString(36).substr(2, 4), dateStr, tag: diaryTag, text });
+            diary = diary.filter(d => d.id !== rec.id).concat(rec);
+            saveDiaryLocal();
+            outbox = outbox.filter(o => o.id !== rec.id);
+            outbox.push({ op: 'dupsert', id: rec.id, rec });
+            saveOutbox(); updateSyncDot(); scheduleSync();
+            resetDiaryForm(); renderDiary();
+            showToast(editId ? '✅ Đã cập nhật nhật ký' : '✅ Đã lưu nhật ký');
+        }
+
+        function deleteDiaryEntry() {
+            const id = document.getElementById('diaryEditId').value;
+            if (!id) return;
+            const btn = document.getElementById('diaryDeleteBtn');
+            if (btn.dataset.armed !== '1') {
+                btn.dataset.armed = '1'; btn.textContent = 'Bấm lần nữa để xoá';
+                setTimeout(() => { btn.dataset.armed = ''; btn.textContent = 'Xoá'; }, 3000);
+                return;
+            }
+            btn.dataset.armed = ''; btn.textContent = 'Xoá';
+            diary = diary.filter(d => d.id !== id);
+            saveDiaryLocal();
+            outbox = outbox.filter(o => o.id !== id);
+            outbox.push({ op: 'ddelete', id });
+            saveOutbox(); updateSyncDot(); scheduleSync();
+            resetDiaryForm(); renderDiary();
+            showToast('🗑️ Đã xoá nhật ký');
+        }
+
+        function setDiaryFilter(f) { diaryFilter = f; if (f === 'all') diaryRange = null; renderDiary(); }
+
+        function renderDiary() {
+            document.getElementById('diaryCountLine').textContent = `${diary.length} ghi chép · bé được ${ageText(ageDays(getLocalDateString()))}`;
+            const chip = (key, label) => `<button onclick="setDiaryFilter('${key}')" class="shrink-0 px-2.5 py-1 rounded-xl text-[11px] font-bold border ${diaryFilter === key && !(key === 'all' && diaryRange) ? 'bg-slate-800 text-white border-slate-800' : 'bg-white text-slate-500 border-slate-200'}">${label}</button>`;
+            document.getElementById('diaryFilterRow').innerHTML = chip('all', 'Tất cả')
+                + Object.entries(DIARY_TAGS).map(([k, t]) => chip(k, t.icon + ' ' + t.label)).join('')
+                + (diaryRange ? `<span class="shrink-0 px-2.5 py-1 rounded-xl text-[11px] font-bold bg-amber-100 text-amber-700 border border-amber-300">🌟 ${dm(diaryRange.from)}–${dm(diaryRange.to)}</span>` : '');
+
+            const list = diary
+                .filter(d => diaryFilter === 'all' || d.tag === diaryFilter)
+                .filter(d => !diaryRange || (d.dateStr >= diaryRange.from && d.dateStr <= diaryRange.to))
+                .sort((a, b) => b.dateStr.localeCompare(a.dateStr) || b.id.localeCompare(a.id));
+            const box = document.getElementById('diaryList');
+            if (!list.length) {
+                box.innerHTML = `<p class="text-center text-xs font-semibold text-slate-400 py-6">${diary.length ? 'Không có ghi chép phù hợp.' : 'Chưa có ghi chép nào. Viết dòng đầu tiên cho bé ở ô phía trên.'}</p>`;
+                return;
+            }
+            box.innerHTML = list.map(d => {
+                const t = DIARY_TAGS[d.tag];
+                const leap = leapOn(d.dateStr);
+                return `
+                    <div onclick="editDiaryEntry('${d.id}')" class="cursor-pointer rounded-2xl border border-slate-200/80 bg-slate-50 hover:bg-slate-100 px-3 py-2">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <span class="text-xs font-bold text-slate-800">${dmy(d.dateStr)}</span>
+                            <span class="text-[10px] font-semibold text-slate-400">${ageText(ageDays(d.dateStr))}</span>
+                            <span class="px-1.5 py-0.5 rounded-lg border text-[10px] font-bold ${t.cls}">${t.icon} ${t.label}</span>
+                            ${leap ? `<span class="px-1.5 py-0.5 rounded-lg bg-amber-100 text-amber-700 text-[10px] font-bold">🌟 Bước nhảy ${leap.n}</span>` : ''}
+                            <span class="ml-auto text-[10px] font-bold text-slate-400">Sửa ✎</span>
+                        </div>
+                        <p class="text-[13px] text-slate-700 mt-1 leading-relaxed whitespace-pre-line">${escapeHtml(d.text)}</p>
+                    </div>`;
+            }).join('');
         }
 
         // --- Phát âm thanh nhẹ nhàng bằng Tone.js ---
@@ -752,17 +1240,6 @@
             }
         }
 
-        function playAlarmChime() {
-            try {
-                if (typeof Tone === 'undefined') return;
-                const synth = new Tone.PolySynth(Tone.Synth).toDestination();
-                const now = Tone.now();
-                synth.triggerAttackRelease(['C5', 'E5', 'G5'], '8n', now);
-                synth.triggerAttackRelease(['D5', 'F5', 'A5'], '8n', now + 0.25);
-                synth.triggerAttackRelease(['E5', 'G5', 'C6'], '4n', now + 0.5);
-            } catch (e) {}
-        }
-
         // --- Ghi nhận sự kiện khi bấm nút HÚT hoặc TI ---
         function recordEvent(type) {
             playClickSound(type);
@@ -778,14 +1255,10 @@
             };
 
             logs.unshift(newEntry);
+            queueUpsert(newEntry);
 
             // Chuyển ngày đang xem về hôm nay
             document.getElementById('selectedDateInput').value = newEntry.dateStr;
-
-            // Nếu bật tự động nhắc nhở -> Đặt hẹn giờ mới
-            if (autoRemindEnabled) {
-                startReminder(reminderIntervalMinutes, type);
-            }
 
             renderAll();
 
@@ -793,134 +1266,11 @@
             showToast(`${label} lúc ${newEntry.timeStr}`);
         }
 
-        // --- Quản lý Hẹn Giờ Nhắc Nhở ---
-        function setReminderInterval(minutes, isCustom = false) {
-            reminderIntervalMinutes = minutes;
-            document.querySelectorAll('.interval-btn').forEach(btn => {
-                btn.className = 'interval-btn flex-1 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 transition';
-            });
-
-            if (isCustom) {
-                const customBtn = document.getElementById('customIntervalBtn');
-                customBtn.className = 'interval-btn px-2.5 py-1.5 rounded-xl text-xs font-bold bg-pastelPink-200 text-pastelPink-600 ring-2 ring-pastelPink-300 transition';
-                const h = Math.floor(minutes / 60);
-                const m = minutes % 60;
-                customBtn.textContent = `${h > 0 ? h + 'g' : ''}${m > 0 ? m + 'p' : ''}`;
-            } else {
-                document.getElementById('customIntervalBtn').textContent = 'Tuỳ chỉnh';
-                const activeBtn = document.querySelector(`.interval-btn[data-interval="${minutes}"]`);
-                if (activeBtn) {
-                    activeBtn.className = 'interval-btn flex-1 py-1.5 rounded-xl text-xs font-bold bg-pastelPink-200 text-pastelPink-600 ring-2 ring-pastelPink-300 transition';
-                }
-            }
-
-            // Nếu đang có hẹn giờ hoặc vừa bấm chọn -> cập nhật lại hẹn giờ từ thời điểm hiện tại
-            if (autoRemindEnabled) {
-                startReminder(minutes, nextReminderType || 'hut');
-                const hText = (minutes / 60).toFixed(1).replace('.0', '');
-                showToast(`⏰ Đã đặt nhắc sau ${hText} giờ`);
-            }
-        }
-
-        function openCustomIntervalModal() {
-            const h = Math.floor(reminderIntervalMinutes / 60);
-            const m = reminderIntervalMinutes % 60;
-            document.getElementById('customHoursInput').value = h;
-            document.getElementById('customMinutesInput').value = m;
-            openModal('customIntervalModal');
-        }
-
-        function applyCustomInterval() {
-            const h = parseInt(document.getElementById('customHoursInput').value) || 0;
-            const m = parseInt(document.getElementById('customMinutesInput').value) || 0;
-            const totalMins = h * 60 + m;
-            if (totalMins <= 0) {
-                showToast('⚠️ Vui lòng chọn ít nhất 1 phút');
-                return;
-            }
-            closeModal('customIntervalModal');
-            setReminderInterval(totalMins, true);
-        }
-
-        function toggleAutoRemind() {
-            autoRemindEnabled = document.getElementById('autoRemindToggle').checked;
-            if (!autoRemindEnabled) {
-                clearReminder();
-                showToast('Đã tắt tự động nhắc cữ');
-            } else {
-                showToast('Đã bật tự động nhắc sau mỗi lần bấm nút');
-            }
-        }
-
-        function startReminder(minutes, type) {
-            const now = Date.now();
-            nextReminderTimestamp = now + minutes * 60 * 1000;
-            nextReminderType = type;
-
-            const targetDate = new Date(nextReminderTimestamp);
-            const targetTimeStr = getLocalTimeString(targetDate);
-            const typeText = type === 'hut' ? 'Hút sữa' : 'Cho bé ti';
-
-            document.getElementById('reminderLabel').innerHTML = `Dự kiến cữ <b>${typeText}</b> tiếp theo lúc <b>${targetTimeStr}</b>`;
-            document.getElementById('cancelReminderBtn').classList.remove('hidden');
-
-            if (countdownTimerId) clearInterval(countdownTimerId);
-            updateCountdownDisplay();
-            countdownTimerId = setInterval(updateCountdownDisplay, 1000);
-        }
-
-        function updateCountdownDisplay() {
-            if (!nextReminderTimestamp) return;
-            const diff = nextReminderTimestamp - Date.now();
-
-            if (diff <= 0) {
-                clearInterval(countdownTimerId);
-                document.getElementById('reminderCountdown').textContent = 'Đến giờ rồi!';
-                triggerAlarmModal();
-                return;
-            }
-
-            const totalSeconds = Math.floor(diff / 1000);
-            const hours = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
-            const minutes = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
-            const seconds = String(totalSeconds % 60).padStart(2, '0');
-
-            document.getElementById('reminderCountdown').textContent = `Còn ${hours}:${minutes}:${seconds}`;
-        }
-
-        function clearReminder() {
-            if (countdownTimerId) clearInterval(countdownTimerId);
-            nextReminderTimestamp = null;
-            document.getElementById('reminderLabel').textContent = 'Chưa có hẹn giờ nào đang chạy';
-            document.getElementById('reminderCountdown').textContent = '--:--:--';
-            document.getElementById('cancelReminderBtn').classList.add('hidden');
-            if (!isApplyingRemote && typeof window.pushLogsToCloud === 'function') {
-                window.pushLogsToCloud();
-            }
-        }
-
-        function triggerAlarmModal() {
-            playAlarmChime();
-            const typeText = nextReminderType === 'hut' ? 'Hút sữa' : 'Cho Bé Bánh Mỳ ti';
-            document.getElementById('alarmModalText').textContent = `Đã hết thời gian hẹn giờ, mẹ chuẩn bị cữ "${typeText}" mới nhé!`;
-            openModal('alarmModal');
-        }
-
-        function snoozeAlarm(mins) {
-            closeModal('alarmModal');
-            startReminder(mins, nextReminderType || 'hut');
-            showToast(`⏰ Sẽ nhắc lại sau ${mins} phút`);
-        }
-
-        function dismissAlarm() {
-            closeModal('alarmModal');
-            clearReminder();
-        }
-
         // --- Hiển thị Giao Diện & Thống Kê ---
         function renderAll() {
-            // Sắp xếp giảm dần theo thời gian
-            logs.sort((a, b) => b.timestamp - a.timestamp);
+            // Sắp xếp: thời điểm gần nhất hiện lên trước
+            logs.forEach(item => { item.timestamp = computeTimestamp(item); });
+            sortNewestFirst(logs);
             saveLogsToStorage();
 
             updateBadges();
@@ -930,8 +1280,9 @@
 
         function updateBadges() {
             const todayStr = getLocalDateString(new Date());
-            const lastPump = logs.find(item => item.type === 'hut' && item.dateStr === todayStr);
-            const lastFeed = logs.find(item => item.type === 'ti' && item.dateStr === todayStr);
+            const sorted = sortNewestFirst(logs.slice());
+            const lastPump = sorted.find(item => item.type === 'hut' && item.dateStr === todayStr);
+            const lastFeed = sorted.find(item => item.type === 'ti' && item.dateStr === todayStr);
 
             document.getElementById('lastPumpBadge').textContent = lastPump ? `Gần nhất: ${lastPump.timeStr}` : 'Chưa có hôm nay';
             document.getElementById('lastFeedBadge').textContent = lastFeed ? `Gần nhất: ${lastFeed.timeStr}` : 'Chưa có hôm nay';
@@ -940,7 +1291,7 @@
         function renderDayStatsAndList() {
             const dateInput = document.getElementById('selectedDateInput');
             const selectedDate = (dateInput && dateInput.value) ? dateInput.value : getLocalDateString();
-            const dayLogs = logs.filter(item => item.dateStr === selectedDate);
+            const dayLogs = sortNewestFirst(logs.filter(item => item.dateStr === selectedDate));
 
             const pumpLogs = dayLogs.filter(i => i.type === 'hut');
             const feedLogs = dayLogs.filter(i => i.type === 'ti');
@@ -953,34 +1304,52 @@
             document.getElementById('todayPumpMl').textContent = `Tổng: ${pumpTotalMl} ml`;
             document.getElementById('todayFeedMl').textContent = `Tổng: ${feedTotalMl} ml`;
 
+            // Ô đang chọn được viền đậm, chữ "Xem ▾" đổi thành "Ẩn ▴"
+            const pumpBtn = document.getElementById('pumpStatBtn');
+            const feedBtn = document.getElementById('feedStatBtn');
+            pumpBtn.classList.toggle('border-pastelGreen-500', dayListType === 'hut');
+            pumpBtn.classList.toggle('border-pastelGreen-200', dayListType !== 'hut');
+            feedBtn.classList.toggle('border-pastelPink-500', dayListType === 'ti');
+            feedBtn.classList.toggle('border-pastelPink-200', dayListType !== 'ti');
+            document.getElementById('pumpStatHint').textContent = dayListType === 'hut' ? 'Ẩn ▴' : 'Xem ▾';
+            document.getElementById('feedStatHint').textContent = dayListType === 'ti' ? 'Ẩn ▴' : 'Xem ▾';
+
             const container = document.getElementById('dayLogView');
-            if (dayLogs.length === 0) {
+            if (!dayListType) {
+                container.classList.add('hidden');
+                container.innerHTML = '';
+                return;
+            }
+            container.classList.remove('hidden');
+            const items = dayListType === 'hut' ? pumpLogs : feedLogs;
+            if (items.length === 0) {
                 container.innerHTML = `
-                    <div class="text-center py-8 text-slate-400">
-                        <div class="text-3xl mb-1">🥖</div>
-                        <p class="text-xs font-semibold">Chưa có cữ Hút hoặc Ti nào trong ngày này.</p>
-                        <p class="text-[11px] mt-0.5">Hãy bấm nút lớn ở trên để bắt đầu ghi nhé!</p>
+                    <div class="text-center py-5 text-slate-400">
+                        <p class="text-xs font-semibold">Chưa có cữ ${dayListType === 'hut' ? 'Hút sữa' : 'Cho bé ti'} nào trong ngày này.</p>
                     </div>
                 `;
                 return;
             }
 
-            container.innerHTML = dayLogs.map(item => {
+            container.innerHTML = items.map((item, idx) => {
                 const isPump = item.type === 'hut';
                 const bgClass = isPump ? 'bg-pastelGreen-50 border-pastelGreen-200' : 'bg-pastelPink-50 border-pastelPink-200';
                 const badgeClass = isPump ? 'bg-pastelGreen-200 text-pastelGreen-600' : 'bg-pastelPink-200 text-pastelPink-600';
                 const icon = isPump ? '🍼' : '👶';
-                const title = isPump ? 'Hút sữa' : 'Cho bé ti';
+                const title = `${isPump ? 'Hút' : 'Ti'} lần ${items.length - idx}`;
                 const itemMl = parseMlValue(item.ml);
                 const mlTag = itemMl > 0
                     ? `<span class="px-2 py-0.5 rounded-lg bg-white text-slate-700 text-xs font-bold shadow-sm">${itemMl} ml</span>`
                     : `<span class="px-2 py-0.5 rounded-lg bg-white/60 text-slate-400 text-[11px] font-semibold">+ ghi ml</span>`;
                 const noteText = item.note ? `<p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(item.note)}</p>` : '';
+                const milkTag = item.milk === 'me'
+                    ? `<span class="px-2 py-0.5 rounded-lg bg-pastelPink-200 text-pastelPink-600 text-[11px] font-bold">Sữa mẹ</span>`
+                    : item.milk === 'pha' ? `<span class="px-2 py-0.5 rounded-lg bg-amber-100 text-amber-700 text-[11px] font-bold">Sữa pha</span>` : '';
 
                 return `
-                    <div onclick="openEditModal('${item.id}')" class="cursor-pointer ${bgClass} border rounded-2xl p-3 flex items-center justify-between hover:opacity-95 transition">
+                    <div onclick="openEditModal('${item.id}')" class="cursor-pointer ${bgClass} border rounded-2xl px-3 py-2 flex items-center justify-between hover:opacity-95 transition">
                         <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl ${badgeClass} flex items-center justify-center text-lg font-bold">
+                            <div class="w-9 h-9 rounded-xl ${badgeClass} flex items-center justify-center text-base font-bold">
                                 ${icon}
                             </div>
                             <div>
@@ -988,14 +1357,21 @@
                                     <span class="font-bold text-sm text-slate-800">${title}</span>
                                     <span class="text-xs font-bold text-slate-600 bg-white/80 px-2 py-0.5 rounded-lg">🕒 ${item.timeStr}</span>
                                     ${mlTag}
+                                    ${milkTag}
                                 </div>
                                 ${noteText}
                             </div>
                         </div>
-                        <span class="text-xs font-bold text-slate-400 px-2">Sửa ✎</span>
+                        <span class="text-xs font-bold text-slate-400 px-2 whitespace-nowrap">Sửa ✎</span>
                     </div>
                 `;
             }).join('');
+        }
+
+        // Bấm ô Hút / Ti: mở danh sách các lần của mục đó, bấm lại để ẩn
+        function toggleDayList(type) {
+            dayListType = dayListType === type ? null : type;
+            renderDayStatsAndList();
         }
 
         function renderDailySummaryList() {
@@ -1030,30 +1406,54 @@
             container.innerHTML = sortedDates.map(dateStr => {
                 const data = grouped[dateStr];
                 const formattedDate = formatVietnameseDate(dateStr);
+                const [yy, mm, dd] = dateStr.split('-');
+                const isToday = dateStr === getLocalDateString(new Date());
+                const pumpText = `${data.hutCount} lần${data.hutMl > 0 ? ' · ' + data.hutMl + 'ml' : ''}`;
+                const feedText = `${data.tiCount} lần${data.tiMl > 0 ? ' · ' + data.tiMl + 'ml' : ''}`;
                 return `
-                    <div onclick="jumpToDate('${dateStr}')" class="cursor-pointer bg-slate-50 hover:bg-slate-100/80 border border-slate-200/80 rounded-2xl p-3.5 transition">
-                        <div class="flex items-center justify-between mb-2">
-                            <span class="font-bold text-xs text-slate-700 flex items-center gap-1.5">
-                                📅 ${formattedDate}
-                            </span>
-                            <span class="text-[11px] font-bold text-slate-400">Xem chi tiết →</span>
+                    <div onclick="jumpToDate('${dateStr}')" class="cursor-pointer bg-slate-50 hover:bg-slate-100/80 border border-slate-200/80 rounded-2xl px-2.5 py-2 flex items-center gap-2 transition">
+                        <div class="w-12 shrink-0 leading-tight">
+                            <p class="text-[11px] font-bold ${isToday ? 'text-pastelPink-600' : 'text-slate-700'}">${isToday ? 'Hôm nay' : dd + '/' + mm}</p>
+                            <p class="text-[10px] font-semibold text-slate-400">${isToday ? dd + '/' + mm : ['CN','T2','T3','T4','T5','T6','T7'][new Date(+yy, +mm - 1, +dd).getDay()]}</p>
                         </div>
-                        <div class="grid grid-cols-2 gap-2">
-                            <div class="bg-pastelGreen-100/70 rounded-xl px-3 py-2 flex items-center justify-between">
-                                <span class="text-xs font-bold text-pastelGreen-600">🍼 Hút sữa</span>
-                                <span class="text-xs font-bold text-slate-800">${data.hutCount} lần (${data.hutMl}ml)</span>
-                            </div>
-                            <div class="bg-pastelPink-100/70 rounded-xl px-3 py-2 flex items-center justify-between">
-                                <span class="text-xs font-bold text-pastelPink-600">👶 Bé ti</span>
-                                <span class="text-xs font-bold text-slate-800">${data.tiCount} lần (${data.tiMl}ml)</span>
-                            </div>
+                        <div class="flex-1 min-w-0 grid grid-cols-2 gap-1.5">
+                            <div class="bg-pastelGreen-100/70 rounded-xl px-2 py-1.5 text-[11px] font-bold text-pastelGreen-600 whitespace-nowrap overflow-hidden text-ellipsis">🍼 ${pumpText}</div>
+                            <div class="bg-pastelPink-100/70 rounded-xl px-2 py-1.5 text-[11px] font-bold text-pastelPink-600 whitespace-nowrap overflow-hidden text-ellipsis">👶 ${feedText}</div>
                         </div>
+                        <span class="text-slate-300 text-sm font-bold">›</span>
                     </div>
                 `;
             }).join('');
         }
 
         // --- Chỉnh sửa, Thêm bù & Tiện ích ---
+        // Mức ml chọn nhanh: 60-80-100-120 cho cả Hút và Ti
+        const QUICK_ML = { ti: [60, 80, 100, 120], hut: [60, 80, 100, 120] };
+
+        function renderQuickMlButtons(type) {
+            document.getElementById('quickMlRow').innerHTML = QUICK_ML[type === 'hut' ? 'hut' : 'ti'].map(v =>
+                `<button type="button" onclick="setQuickMl(${v})" class="quick-ml-btn flex-1 py-1.5 bg-slate-100 hover:bg-pastelPink-100 rounded-lg text-xs font-bold text-slate-600 transition" data-ml="${v}">${v}ml</button>`
+            ).join('');
+        }
+
+        function highlightMilkType(val) {
+            const on = 'py-2 rounded-xl text-xs font-bold border-2 transition border-pastelPink-400 bg-pastelPink-100 text-pastelPink-600';
+            const off = 'py-2 rounded-xl text-xs font-bold border-2 transition border-slate-200 bg-white text-slate-500';
+            document.getElementById('milkMeBtn').className = 'milk-btn ' + (val === 'me' ? on : off);
+            document.getElementById('milkPhaBtn').className = 'milk-btn ' + (val === 'pha' ? on : off);
+        }
+
+        // Bấm lại nút đang chọn để bỏ chọn
+        function setMilkType(val) {
+            const id = document.getElementById('editEventId').value;
+            const item = logs.find(i => String(i.id) === String(id));
+            if (!item) return;
+            item.milk = item.milk === val ? '' : val;
+            highlightMilkType(item.milk);
+            editDirty = true;
+            renderAll();
+        }
+
         function highlightQuickMlButton(val) {
             document.querySelectorAll('.quick-ml-btn').forEach(btn => {
                 if (Number(btn.dataset.ml) === Number(val)) {
@@ -1073,7 +1473,11 @@
             const currentMl = parseMlValue(item.ml);
             document.getElementById('editEventMl').value = currentMl > 0 ? currentMl : '';
             document.getElementById('editEventNote').value = item.note || '';
+            renderQuickMlButtons(item.type);
             highlightQuickMlButton(currentMl);
+            document.getElementById('milkTypeRow').classList.toggle('hidden', item.type !== 'ti');
+            highlightMilkType(item.milk || '');
+            editDirty = false;
             openModal('editEventModal');
         }
 
@@ -1103,18 +1507,31 @@
 
             highlightQuickMlButton(mlVal);
             document.getElementById('selectedDateInput').value = item.dateStr;
+            editDirty = true;
             renderAll();
+        }
+
+        // Gửi thay đổi lên Google Sheet một lần khi đóng hộp sửa (không gửi theo từng phím gõ)
+        function commitEditAndClose() {
+            const id = document.getElementById('editEventId').value;
+            const item = logs.find(i => String(i.id) === String(id));
+            closeModal('editEventModal');
+            if (item && editDirty) queueUpsert(item);
+            editDirty = false;
+            if (pendingPull) scheduleSync(100);
+            return !!item;
         }
 
         function saveEventEdits() {
             liveUpdateEventEdits();
-            closeModal('editEventModal');
+            commitEditAndClose();
             showToast('✅ Đã lưu cập nhật lượng sữa!');
         }
 
         function saveAndCloseEditModal() {
-            liveUpdateEventEdits();
-            closeModal('editEventModal');
+            const id = document.getElementById('editEventId').value;
+            if (logs.some(i => String(i.id) === String(id))) liveUpdateEventEdits();
+            commitEditAndClose();
         }
 
         function handleBackdropClick(event, modalId) {
@@ -1128,7 +1545,9 @@
         function deleteCurrentEvent() {
             const id = document.getElementById('editEventId').value;
             logs = logs.filter(i => String(i.id) !== String(id));
+            editDirty = false;
             closeModal('editEventModal');
+            queueDelete(String(id));
             renderAll();
             showToast('🗑️ Đã xoá cữ');
         }
@@ -1156,15 +1575,17 @@
             const [h, m] = timeStr.split(':').map(Number);
             const timestamp = new Date(year, month - 1, day, h, m).getTime();
 
-            logs.push({
-                id: 'manual-' + Date.now(),
+            const manualEntry = {
+                id: 'manual-' + Date.now() + '-' + Math.random().toString(36).substr(2, 4),
                 type: selectedManualType,
                 dateStr,
                 timeStr,
                 timestamp,
                 ml,
                 note
-            });
+            };
+            logs.push(manualEntry);
+            queueUpsert(manualEntry);
 
             document.getElementById('selectedDateInput').value = dateStr;
             document.getElementById('manualMl').value = '';
@@ -1174,43 +1595,15 @@
             showToast('✅ Đã thêm cữ bổ sung');
         }
 
-        function switchTab(tab) {
-            currentTab = tab;
-            const dayBtn = document.getElementById('tabDayBtn');
-            const sumBtn = document.getElementById('tabSummaryBtn');
-            const dayView = document.getElementById('dayLogView');
-            const sumView = document.getElementById('dailySummaryView');
-
-            if (tab === 'day') {
-                dayBtn.className = 'flex-1 py-2 rounded-xl text-xs font-bold bg-white text-slate-800 shadow-sm transition';
-                sumBtn.className = 'flex-1 py-2 rounded-xl text-xs font-bold text-slate-500 transition';
-                dayView.classList.remove('hidden');
-                sumView.classList.add('hidden');
-            } else {
-                sumBtn.className = 'flex-1 py-2 rounded-xl text-xs font-bold bg-white text-slate-800 shadow-sm transition';
-                dayBtn.className = 'flex-1 py-2 rounded-xl text-xs font-bold text-slate-500 transition';
-                sumView.classList.remove('hidden');
-                dayView.classList.add('hidden');
-            }
-        }
-
         function jumpToDate(dateStr) {
             document.getElementById('selectedDateInput').value = dateStr;
-            switchTab('day');
             renderDayStatsAndList();
+            const card = document.getElementById('dayStatsCard');
+            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
         function onDateChange() {
             renderDayStatsAndList();
-        }
-
-        function clearAllLogs() {
-            logs = [];
-            try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-            clearReminder();
-            closeModal('clearConfirmModal');
-            renderAll();
-            showToast('🗑️ Đã xoá toàn bộ dữ liệu');
         }
 
         function openModal(id) {
@@ -1281,12 +1674,21 @@
             document.getElementById('manualDate').value = todayStr;
             document.getElementById('manualTime').value = getLocalTimeString(now);
 
-            const savedRoom = window.getFamilyRoomCode();
-            document.getElementById('currentRoomBadge').textContent = savedRoom;
-            document.getElementById('familyRoomInput').value = savedRoom;
-
-            seedSampleData();
+            loadLogsFromStorage();
+            loadGrowth();
+            loadDiary();
+            loadSettings();
+            loadOutbox();
+            const savedUrl = lsGet(SHEET_URL_KEY);
+            sheetUrl = savedUrl === null ? DEFAULT_SHEET_URL : savedUrl;
+            updateSyncDot();
             renderAll();
+
+            // Đồng bộ khi mở app, khi quay lại app, khi có mạng trở lại và mỗi phút một lần
+            if (sheetUrl) syncNow(false);
+            document.addEventListener('visibilitychange', () => { if (!document.hidden) { renderAll(); syncNow(false); } });
+            window.addEventListener('online', () => syncNow(false));
+            setInterval(() => { if (!document.hidden) syncNow(false); }, 60000);
         };
     </script>
 </body>
